@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Colores ── */
+  --color-brand: #F57B10;
+  --color-contrast: #1065F5;
+  --color-background: #1A1A1D;
+  --color-surface: #F0F0F0;
+  --color-text-secondary: #BCBCBC;
+  --color-danger: #F51F10;
+
+  /* ── Tipografías ── */
+  --font-heading: "Saira Variable", sans-serif;
+  --font-body: "Outfit Variable", sans-serif;
+}
+
+/* ── Estilos base ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-white font-body;
+}
