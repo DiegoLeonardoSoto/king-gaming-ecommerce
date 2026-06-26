@@ -1,24 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Colores ── */
-  --color-brand: #F57B10;
-  --color-contrast: #1065F5;
-  --color-background: #1A1A1D;
-  --color-surface: #F0F0F0;
-  --color-text-secondary: #BCBCBC;
-  --color-danger: #F51F10;
+    /* ── Colores ── */
+    --color-brand: #f57b10;
+    --color-contrast: #1065f5;
+    --color-background: #1a1a1d;
+    --color-surface: #f0f0f0;
+    --color-text-secondary: #bcbcbc;
+    --color-danger: #f51f10;
 
-  /* ── Tipografías ── */
-  --font-heading: "Saira Variable", sans-serif;
-  --font-body: "Outfit Variable", sans-serif;
+    /* ── Tipografías ── */
+    --font-heading: "Saira Variable", sans-serif;
+    --font-body: "Outfit Variable", sans-serif;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200%, 0;
+    }
+    100% {
+        background-position: 200%, 0;
+    }
+}
+
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        theme("colors.text-secondary") 25%,
+        theme("colors.surface") 50%,
+        theme("colors.text-secondary") 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
 }
 
 /* ── Estilos base ── */
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  @apply bg-background text-white font-body;
+    @apply bg-background text-white font-body;
 }

@@ -10,13 +10,13 @@ const formatPrice = (value) =>
   }).format(+value);
 
 export default function ProductCard({
-  title,
+  name,
   price,
   brand,
-  image,
+  productImages,
   id,
-  freeShipping = true,
-  protectedPurchase = true,
+  freeShipping,
+  protectedPurchase,
 }) {
   return (
     <Link
@@ -36,14 +36,21 @@ export default function ProductCard({
         )}
       </div>
 
-      <img
-        src={image}
-        alt="product"
-        className="w-fit m-auto h-80 object-cover mix-blend-multiply"
-      />
+      <div className="relative mix-blend-multiply group">
+        <img
+          src={productImages[1]}
+          alt="product"
+          className="absolute w-full top-0 left-0 h-80 object-cover z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+        />
+        <img
+          src={productImages[0]}
+          alt="product"
+          className="w-fit m-auto h-80 object-cover"
+        />
+      </div>
       <div className="border-t border-text-secondary pt-6">
         <span className="text-gray-600">{brand}</span>
-        <p className="text-2xl text-background font-bold">{title}</p>
+        <p className="text-2xl text-background font-bold">{name}</p>
       </div>
       <h3 className="text-brand font-heading text-2xl font-bold">
         {formatPrice(price)}

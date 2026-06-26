@@ -1,5 +1,6 @@
 import CategoryCarousel from "@/components/CategoryCarousel";
 import ProductCard from "@/components/ProductCard";
+import ProductCardSkeleton from "@/components/ProductCardSkeleton";
 import ContentContainer from "@/layout/ContentContainer";
 import { IconRocket } from "@tabler/icons-react";
 import { IconShieldCheck } from "@tabler/icons-react";
@@ -8,15 +9,12 @@ import { IconCoin } from "@tabler/icons-react";
 import { IconHeadset } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-
-const productExample = {
-  title: "GHOST ULTIMATE",
-  price: "15999.9",
-  brand: "ATK",
-  image: "/assets/ghost-ultimate-01.webp",
-};
+import { useFetchProducts } from "@/hooks/useFetchProducts";
 
 export default function Home() {
+  const { state } = useFetchProducts({ queryParams: { limit: 3 } });
+  const { products, loading, error } = state;
+
   return (
     <main>
       <section className="relative  w-full h-screen flex justify-center items-center">
@@ -70,11 +68,37 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="flex flex-col md:flex-row gap-6 w-full z-30 mt-20">
-              <ProductCard {...productExample} />
-              <ProductCard {...productExample} />
-              <ProductCard {...productExample} />
-            </div>
+            {loading && (
+              <div className="flex flex-col md:flex-row gap-6 w-full z-30 mt-20">
+                <ProductCardSkeleton />
+                <ProductCardSkeleton />
+                <ProductCardSkeleton />
+              </div>
+            )}
+
+            {error && <p className="text-danger text-center mt-20">{error}</p>}
+
+            {!loading && !error && products && (
+              <div className="flex flex-col md:flex-row gap-6 w-full z-30 mt-20">
+                {products.slice(0, 3).map((product) => (
+                  <ProductCard key={product.id} {...product} />
+                ))}
+              </div>
+            )}
+
+            {!loading && !error && products.length == 0 && (
+              <p className="text-danger text-center mt-20">
+                No hay productos disponibles.
+              </p>
+            )}
+
+            <Link
+              to="/products"
+              className="font-heading uppercase text-xl bg-background text-white mx-auto w-96 text-center p-4 mt-20 rounded-md flex justify-center items-center gap-6 hover:bg-brand transition-all duration-200"
+            >
+              Ver todos los productos
+              <IconArrowNarrowRight stroke={2} />
+            </Link>
           </div>
         </ContentContainer>
       </section>
