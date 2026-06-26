@@ -48,7 +48,7 @@ export default function Home() {
             </p>
             <Link
               to="/products"
-              className="font-heading text-xl bg-brand text-white w-80 text-center p-4 mt-10 rounded-md flex justify-center items-center gap-6"
+              className="font-heading text-xl bg-brand text-white w-80 text-center p-4 mt-10 rounded-md flex justify-center items-center gap-6 hover:scale-105 transition-all duration-200"
             >
               VER CATALOGO
               <IconArrowNarrowRight stroke={2} />
@@ -57,7 +57,7 @@ export default function Home() {
         </ContentContainer>
       </section>
 
-      <section className="relative  w-full h-screen flex justify-center items-center bg-white">
+      <section className="relative  w-full py-25  flex justify-center items-center bg-white">
         <ContentContainer>
           <div className="flex flex-col w-full">
             <div className="flex flex-col gap-1 text-black">
@@ -70,7 +70,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="flex gap-6 w-full z-30 mt-20">
+            <div className="flex flex-col md:flex-row gap-6 w-full z-30 mt-20">
               <ProductCard {...productExample} />
               <ProductCard {...productExample} />
               <ProductCard {...productExample} />
@@ -81,7 +81,7 @@ export default function Home() {
 
       <section>
         <ContentContainer>
-          <div className="flex flex-col gap-20 w-full my-10">
+          <div className="flex flex-col gap-20 w-full py-25">
             <div>
               <h2 className="font-heading uppercase text-4xl font-bold">
                 Categorias
@@ -99,8 +99,6 @@ export default function Home() {
       <section className="bg-white text-black py-25">
         <ContentContainer>
           <div className="flex flex-col w-full gap-20">
-            <p className="font-heading uppercase text-4xl font-bold"></p>
-
             <div>
               <h2 className="font-heading uppercase text-4xl font-bold">
                 Por que comprar con nosotros?
@@ -148,7 +146,11 @@ export default function Home() {
                   className="flex flex-col gap-5 bg-surface rounded-md p-5"
                   variants={{
                     hidden: { opacity: 0, y: 24 },
-                    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.5, ease: "easeOut" },
+                    },
                   }}
                 >
                   <div className="bg-brand/30 p-4 rounded-xl w-16 h-16 grid place-items-center">
