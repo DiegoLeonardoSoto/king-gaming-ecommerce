@@ -1,26 +1,22 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { IconShieldCheck } from "@tabler/icons-react";
-import { IconTruckDelivery } from "@tabler/icons-react";
-
-const formatPrice = (value) =>
-  new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    minimumFractionDigits: 2,
-  }).format(+value);
+import { IconShieldCheck, IconTruckDelivery, IconLoader2 } from "@tabler/icons-react";
+import { formatPrice } from "@/utilities/formatPrice";
 
 export default function ProductCard({
   name,
   price,
   brand,
   productImages,
-  id,
+  slug,
   freeShipping,
   protectedPurchase,
 }) {
+  const [primaryLoaded, setPrimaryLoaded] = useState(false);
+
   return (
     <Link
-      to={`/products/${id}`}
+      to={`/products/${slug}`}
       className="flex flex-col gap-2 bg-surface p-4 rounded-md flex-1 group transition-all hover:-translate-y-6 hover:shadow-2xl relative"
     >
       <div className="absolute top-4 right-4 flex flex-col gap-2">
@@ -37,15 +33,25 @@ export default function ProductCard({
       </div>
 
       <div className="relative mix-blend-multiply group">
-        <img
-          src={productImages[1]}
-          alt="product"
-          className="absolute w-full top-0 left-0 h-80 object-cover z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-        />
+        {productImages[1] && (
+          <img
+            src={productImages[1]}
+            alt={name}
+            className="absolute w-full top-0 left-0 h-80 object-cover z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+          />
+        )}
+
+        {!primaryLoaded && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-surface/60 rounded-md">
+            <IconLoader2 className="animate-spin text-brand" size={36} />
+          </div>
+        )}
+
         <img
           src={productImages[0]}
-          alt="product"
+          alt={name}
           className="w-fit m-auto h-80 object-cover"
+          onLoad={() => setPrimaryLoaded(true)}
         />
       </div>
       <div className="border-t border-text-secondary pt-6">

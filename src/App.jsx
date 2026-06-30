@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { Toaster } from "sileo";
 import "sileo/styles.css";
 
 /* ── Pages (placeholder imports) ── */
@@ -14,11 +15,13 @@ import PageLayout from "./layout/PageLayout";
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <Toaster position="top-center" theme="system" />
+      <Routes>
       <Route element={<PageLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
-        <Route path="/products/:id" element={<ProductDetail />} />
+        <Route path="/products/:slugProduct" element={<ProductDetail />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/about" element={<About />} />
         <Route path="/profile" element={<Profile />} />
@@ -26,5 +29,6 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<SignUp />} />
     </Routes>
+    </>
   );
 }

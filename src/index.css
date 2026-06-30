@@ -40,5 +40,10 @@ html {
 }
 
 body {
-    @apply bg-background text-white font-body;
+    @apply font-body;
+}
+
+/* ── Sileo toasts por encima del NavBar (z-50) y carrito (z-60) ── */
+section[data-sileo-viewport] {
+    z-index: 70 !important;
 }

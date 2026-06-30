@@ -1,6 +1,6 @@
-import CategoryCarousel from "@/components/CategoryCarousel";
-import ProductCard from "@/components/ProductCard";
-import ProductCardSkeleton from "@/components/ProductCardSkeleton";
+import CategoryRibbon from "@/components/CategoryRibbon";
+import ProductCard from "@/components/product/ProductCard";
+import ProductCardSkeleton from "@/components/product/ProductCardSkeleton";
 import ContentContainer from "@/layout/ContentContainer";
 import { IconRocket } from "@tabler/icons-react";
 import { IconShieldCheck } from "@tabler/icons-react";
@@ -12,11 +12,12 @@ import { motion } from "motion/react";
 import { useFetchProducts } from "@/hooks/useFetchProducts";
 
 export default function Home() {
-  const { state } = useFetchProducts({ queryParams: { limit: 3 } });
-  const { products, loading, error } = state;
+  const {
+    state: { products, loading, error },
+  } = useFetchProducts({ queryParams: { limit: 3 } });
 
   return (
-    <main>
+    <div className="bg-background text-white">
       <section className="relative  w-full h-screen flex justify-center items-center">
         <video
           autoPlay
@@ -80,13 +81,13 @@ export default function Home() {
 
             {!loading && !error && products && (
               <div className="flex flex-col md:flex-row gap-6 w-full z-30 mt-20">
-                {products.slice(0, 3).map((product) => (
+                {products?.slice(0, 3).map((product) => (
                   <ProductCard key={product.id} {...product} />
                 ))}
               </div>
             )}
 
-            {!loading && !error && products.length == 0 && (
+            {!loading && !error && products?.length == 0 && (
               <p className="text-danger text-center mt-20">
                 No hay productos disponibles.
               </p>
@@ -115,7 +116,7 @@ export default function Home() {
                 que necesitas
               </p>
             </div>
-            <CategoryCarousel />
+            <CategoryRibbon />
           </div>
         </ContentContainer>
       </section>
@@ -188,6 +189,6 @@ export default function Home() {
           </div>
         </ContentContainer>
       </section>
-    </main>
+    </div>
   );
 }
