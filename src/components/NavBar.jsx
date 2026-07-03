@@ -13,7 +13,7 @@ export default function NavBar() {
   const isLoggedIn = false;
 
   return (
-    <nav className="bg-white text-background font-heading flex justify-between fixed top-0 left-0 right-0 z-50 shadow-md">
+    <nav className="bg-white text-background font-heading flex items-center justify-between fixed top-0 left-0 right-0 z-50 shadow-md h-24">
       <ContentContainer>
         {/* mobile view */}
         <div className="flex md:hidden justify-between items-center w-full">
@@ -30,7 +30,7 @@ export default function NavBar() {
           <Link to="/">
             <img
               src="/assets/logo-color.svg"
-              className="h-14"
+              className="w-[9.875rem]"
               alt="King Gaming"
             />
           </Link>
@@ -55,7 +55,7 @@ export default function NavBar() {
               <Link to="/">
                 <img
                   src="/assets/logo-color.svg"
-                  className="h-14"
+                  className="w-[9.875rem]"
                   alt="King Gaming"
                 />
               </Link>

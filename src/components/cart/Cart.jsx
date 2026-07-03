@@ -1,4 +1,5 @@
 import { IconX } from "@tabler/icons-react";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import CartList from "./CartList";
 import EmptyCart from "./EmptyCart";
@@ -50,9 +51,13 @@ export default function Cart() {
 
       {quantityCart > 0 ? (
         <>
-          <button className="bg-brand text-white font-heading uppercase p-2 font-bold hover:cursor-pointer">
-            Check out
-          </button>
+          <Link
+            to="/checkout"
+            onClick={closeCart}
+            className="bg-brand text-white font-heading uppercase p-2 font-bold hover:cursor-pointer text-center block"
+          >
+            Iniciar compra
+          </Link>
           {cart.length > 1 && (
             <button
               onClick={clearFromCart}
@@ -63,9 +68,13 @@ export default function Cart() {
           )}
         </>
       ) : (
-        <button className="bg-background text-white font-heading uppercase p-2 font-bold hover:bg-brand hover:cursor-pointer transition-all duration-200">
+        <Link
+          to="/products"
+          onClick={closeCart}
+          className="bg-background text-white font-heading uppercase p-2 font-bold hover:bg-brand hover:cursor-pointer transition-all duration-200 text-center block"
+        >
           Explora nuestros productos
-        </button>
+        </Link>
       )}
     </motion.aside>
   );

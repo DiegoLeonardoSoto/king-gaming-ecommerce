@@ -4,7 +4,7 @@ import ProductCarousel from "@/components/product/ProductCarousel";
 import ProductDetailSkeleton from "@/components/product/ProductDetailSkeleton";
 import QuantityCounter from "@/components/product/QuantityCounter";
 import { formatPrice } from "@/utilities/formatPrice";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import {
   IconShieldCheck,
   IconTruckDelivery,
@@ -72,8 +72,25 @@ export default function ProductDetail() {
 
   if (loading) return <ProductDetailSkeleton />;
 
+  if (!product) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-6 min-h-[50vh]">
+        <span className="text-8xl font-heading font-black text-brand">404</span>
+        <p className="text-text-secondary text-xl">
+          El producto que buscás no existe o fue eliminado.
+        </p>
+        <Link
+          to="/products"
+          className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
+        >
+          Ver todos los productos
+        </Link>
+      </div>
+    );
+  }
+
   return (
-    <div className="my-26 flex flex-col items-center">
+    <div className="flex flex-col items-center">
       <section>
         <ContentContainer>
           <div className="flex w-full gap-4">
