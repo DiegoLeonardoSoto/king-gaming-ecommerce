@@ -1,6 +1,6 @@
 import CategoryRibbon from "@/components/CategoryRibbon";
-import ProductCard from "@/components/product/ProductCard";
-import ProductCardSkeleton from "@/components/product/ProductCardSkeleton";
+import FeaturedProductCard from "@/components/product/FeaturedProductCard";
+import FeaturedProductCardSkeleton from "@/components/product/FeaturedProductCardSkeleton";
 import ContentContainer from "@/layout/ContentContainer";
 import { IconRocket } from "@tabler/icons-react";
 import { IconShieldCheck } from "@tabler/icons-react";
@@ -14,7 +14,7 @@ import { useFetchProducts } from "@/hooks/useFetchProducts";
 export default function Home() {
   const {
     state: { products, loading, error },
-  } = useFetchProducts({ queryParams: { limit: 3 } });
+  } = useFetchProducts({ limit: 3 });
 
   return (
     <div className="bg-background text-white">
@@ -71,9 +71,9 @@ export default function Home() {
 
             {loading && (
               <div className="flex flex-col md:flex-row gap-6 w-full z-30 mt-20">
-                <ProductCardSkeleton />
-                <ProductCardSkeleton />
-                <ProductCardSkeleton />
+                <FeaturedProductCardSkeleton />
+                <FeaturedProductCardSkeleton />
+                <FeaturedProductCardSkeleton />
               </div>
             )}
 
@@ -82,7 +82,7 @@ export default function Home() {
             {!loading && !error && products && (
               <div className="flex flex-col md:flex-row gap-6 w-full z-30 mt-20">
                 {products?.slice(0, 3).map((product) => (
-                  <ProductCard key={product.id} {...product} />
+                  <FeaturedProductCard key={product.id} {...product} />
                 ))}
               </div>
             )}

@@ -1,10 +1,21 @@
 import { useState, useRef } from "react";
+import ImageLoader from "@/components/ui/ImageLoader";
 
 export default function ProductCarousel({ images, name }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [loadedImages, setLoadedImages] = useState({});
+  const [loadedThumbs, setLoadedThumbs] = useState({});
   const thumbnailRefs = useRef([]);
 
   if (!images?.length) return null;
+
+  const handleImageLoad = (index) => {
+    setLoadedImages((prev) => ({ ...prev, [index]: true }));
+  };
+
+  const handleThumbLoad = (index) => {
+    setLoadedThumbs((prev) => ({ ...prev, [index]: true }));
+  };
 
   const handleThumbnailEnter = (index) => {
     setActiveIndex(index);
@@ -23,16 +34,18 @@ export default function ProductCarousel({ images, name }) {
             key={index}
             ref={(el) => (thumbnailRefs.current[index] = el)}
             onMouseEnter={() => handleThumbnailEnter(index)}
-            className={`border-2 p-1 shrink-0 cursor-pointer transition-all duration-200 ${
+            className={`relative border-2 p-1 shrink-0 cursor-pointer transition-all duration-200 ${
               index === activeIndex
                 ? "border-background opacity-100"
                 : "border-text-secondary opacity-50 hover:opacity-80"
             }`}
           >
+            {!loadedThumbs[index] && <ImageLoader size={20} />}
             <img
               src={image}
               alt={`${name} — vista ${index + 1}`}
-              className="w-full aspect-square object-cover"
+              onLoad={() => handleThumbLoad(index)}
+              className={`w-full aspect-square object-cover ${!loadedThumbs[index] ? "opacity-0" : ""}`}
             />
           </div>
         ))}
@@ -49,14 +62,20 @@ export default function ProductCarousel({ images, name }) {
           className="w-full h-auto invisible"
         />
 
+        {/* Spinner mientras carga la imagen activa */}
+        {!loadedImages[activeIndex] && <ImageLoader />}
+
         {/* Imágenes apiladas con fade */}
         {images.map((image, index) => (
           <img
             key={index}
             src={image}
             alt={`${name} — vista ${index + 1}`}
+            onLoad={() => handleImageLoad(index)}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-              index === activeIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+              index === activeIndex && loadedImages[index]
+                ? "opacity-100 z-10"
+                : "opacity-0 z-0"
             }`}
           />
         ))}
