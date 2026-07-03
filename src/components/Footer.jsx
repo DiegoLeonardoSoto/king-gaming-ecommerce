@@ -10,6 +10,7 @@ import {
   IconMapPin,
 } from "@tabler/icons-react";
 import ContentContainer from "../layout/ContentContainer";
+import sharedCategories from "@/data/categories";
 
 const navLinks = [
   { label: "Productos", to: "/products" },
@@ -17,13 +18,10 @@ const navLinks = [
   { label: "Perfil", to: "/profile" },
 ];
 
-const categories = [
-  { label: "Teclados", to: "/products" },
-  { label: "Mouse", to: "/products" },
-  { label: "Auriculares", to: "/products" },
-  { label: "Mousepads", to: "/products" },
-  { label: "Switches", to: "/products" },
-];
+const categories = sharedCategories.map(({ id, label }) => ({
+  label,
+  to: `/products?category=${id}`,
+}));
 
 const supportLinks = [
   { label: "Contacto", to: "/about" },
@@ -175,7 +173,7 @@ export default function Footer() {
         {/* ── Bottom Bar ── */}
         <div className="flex flex-col w-full items-center md:justify-between">
           {/* ── Divider ── */}
-          <hr className="border-white border-t w-full my-5" />
+          <hr className="border-text-secondary border-t w-full my-5" />
           {/* Copyright */}
           <p className="text-text-secondary text-sm text-center md:text-right">
             &copy; {new Date().getFullYear()} King Gaming. Todos los derechos
