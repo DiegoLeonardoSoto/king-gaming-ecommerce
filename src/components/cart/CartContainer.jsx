@@ -1,8 +1,8 @@
-import { useCart } from "@/contexts/cartContext";
+import { useCartContext } from "@/contexts/cartContext";
 import Cart from "./Cart";
 
 export default function CartContainer() {
-  const { isOpen, closeCart } = useCart();
+  const { isOpen, closeCart } = useCartContext();
 
   return (
     <div

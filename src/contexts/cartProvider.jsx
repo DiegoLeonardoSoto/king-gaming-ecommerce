@@ -39,6 +39,7 @@ const reducer = (state, action) => {
               quantity:
                 state.items[action.payload.item.id].quantity +
                 action.payload.quantity,
+              selectedColor: action.payload.selectedColor,
             },
           },
           quantity: state.quantity + action.payload.quantity,
@@ -54,6 +55,7 @@ const reducer = (state, action) => {
           [action.payload.item.id]: {
             ...action.payload.item,
             quantity: action.payload.quantity,
+            selectedColor: action.payload.selectedColor,
           },
         },
         quantity: state.quantity + action.payload.quantity,
@@ -69,6 +71,40 @@ const reducer = (state, action) => {
         items: newItems,
         quantity: state.quantity - deletedItem.quantity,
         total: state.total - deletedItem.price * deletedItem.quantity,
+      };
+    }
+    case "INCREASE_QUANTITY": {
+      const item = state.items[action.payload.id];
+      if (!item) return state;
+
+      return {
+        ...state,
+        items: {
+          ...state.items,
+          [action.payload.id]: {
+            ...item,
+            quantity: item.quantity + 1,
+          },
+        },
+        quantity: state.quantity + 1,
+        total: state.total + item.price,
+      };
+    }
+    case "DECREASE_QUANTITY": {
+      const item = state.items[action.payload.id];
+      if (!item || item.quantity <= 1) return state;
+
+      return {
+        ...state,
+        items: {
+          ...state.items,
+          [action.payload.id]: {
+            ...item,
+            quantity: item.quantity - 1,
+          },
+        },
+        quantity: state.quantity - 1,
+        total: state.total - item.price,
       };
     }
     case "CLEAR_FROM_CART":
@@ -98,8 +134,11 @@ const CartProvider = ({ children }) => {
     );
   }, [state.items, state.total, state.quantity]);
 
-  const addToCart = (item, quantity) => {
-    dispatch({ type: "ADD_TO_CART", payload: { item, quantity } });
+  const addToCart = (item, quantity, selectedColor) => {
+    dispatch({
+      type: "ADD_TO_CART",
+      payload: { item, quantity, selectedColor },
+    });
   };
 
   const removeFromCart = (item) => {
@@ -118,6 +157,14 @@ const CartProvider = ({ children }) => {
     dispatch({ type: "CLEAR_FROM_CART" });
   };
 
+  const increaseQuantity = (id) => {
+    dispatch({ type: "INCREASE_QUANTITY", payload: { id } });
+  };
+
+  const decreaseQuantity = (id) => {
+    dispatch({ type: "DECREASE_QUANTITY", payload: { id } });
+  };
+
   return (
     <cartContext.Provider
       value={{
@@ -130,6 +177,8 @@ const CartProvider = ({ children }) => {
         closeCart,
         removeFromCart,
         clearFromCart,
+        increaseQuantity,
+        decreaseQuantity,
       }}
     >
       {children}

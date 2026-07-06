@@ -1,9 +1,9 @@
-import { useCart } from "@/contexts/cartContext";
+import { useCartContext } from "@/contexts/cartContext";
 import { formatPrice } from "@/utilities/formatPrice";
 import { IconTrash } from "@tabler/icons-react";
 
 export default function ItemCart({ item }) {
-  const { removeFromCart } = useCart();
+  const { removeFromCart } = useCartContext();
 
   return (
     <div className="flex gap-2">
@@ -13,6 +13,15 @@ export default function ItemCart({ item }) {
 
       <div className="flex-4 flex flex-col gap-1">
         <p className="font-light">{item.name}</p>
+        {item.selectedColor && (
+          <p className="text-xs text-text-secondary">
+            Color: {item.selectedColor.name}{" "}
+            <span
+              className="inline-block w-3 h-3 rounded-full border border-surface align-middle"
+              style={{ backgroundColor: item.selectedColor.hex }}
+            />
+          </p>
+        )}
         <p className="font-bold">{formatPrice(item.price)}</p>
         <p className="font-light text-sm">Unidades: {item.quantity}</p>
       </div>

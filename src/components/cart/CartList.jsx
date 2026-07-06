@@ -1,13 +1,14 @@
+import { Fragment } from "react";
 import ItemCart from "./ItemCart";
 
 export default function CartList({ items, quantityCart, totalPrice }) {
   return (
     <div className="flex flex-col">
       {items.map((item) => (
-        <>
-          <ItemCart key={item.id} item={item} />
+        <Fragment key={item.id}>
+          <ItemCart item={item} />
           <hr className="my-2 text-surface w-full" />
-        </>
+        </Fragment>
       ))}
 
       <div className="flex justify-between uppercase mb-2">

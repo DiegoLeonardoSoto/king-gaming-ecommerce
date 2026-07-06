@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import CartList from "./CartList";
 import EmptyCart from "./EmptyCart";
-import { useCart } from "@/contexts/cartContext";
+import { useCartContext } from "@/contexts/cartContext";
 
 export default function Cart() {
   const {
@@ -13,7 +13,7 @@ export default function Cart() {
     totalPriceCart,
     quantityCart,
     clearFromCart,
-  } = useCart();
+  } = useCartContext();
 
   const isEmpty = cart.length === 0;
 
@@ -52,7 +52,7 @@ export default function Cart() {
       {quantityCart > 0 ? (
         <>
           <Link
-            to="/checkout"
+            to="/cart"
             onClick={closeCart}
             className="bg-brand text-white font-heading uppercase p-2 font-bold hover:cursor-pointer text-center block"
           >

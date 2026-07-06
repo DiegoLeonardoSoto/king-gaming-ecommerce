@@ -15,8 +15,8 @@ import {
   IconFileText,
   IconSettings,
 } from "@tabler/icons-react";
-import { useState, Fragment } from "react";
-import { useCart } from "@/contexts/cartContext";
+import { useState, Fragment, useEffect } from "react";
+import { useCartContext } from "@/contexts/cartContext";
 import { sileo } from "sileo";
 
 export default function ProductDetail() {
@@ -24,7 +24,8 @@ export default function ProductDetail() {
   const [boxOpen, setBoxOpen] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [specsOpen, setSpecsOpen] = useState(false);
-  const { addToCart } = useCart();
+  const [selectedColor, setSelectedColor] = useState(null);
+  const { addToCart } = useCartContext();
 
   const { slugProduct } = useParams();
 
@@ -47,11 +48,17 @@ export default function ProductDetail() {
     stock,
   } = product || {};
 
+  useEffect(() => {
+    if (colors?.length > 0 && !selectedColor) {
+      setSelectedColor(colors[0]);
+    }
+  }, [colors, selectedColor]);
+
   const isOutOfStock = stock != null && stock <= 0;
 
   const handleAddToCart = () => {
     if (!product) return;
-    addToCart(product, quantity);
+    addToCart(product, quantity, selectedColor);
     sileo.success({
       title: "Agregado al carrito",
       description: (
@@ -155,7 +162,8 @@ export default function ProductDetail() {
                             type="radio"
                             name="color"
                             value={name}
-                            defaultChecked={index === 0}
+                            checked={selectedColor?.name === name}
+                            onChange={() => setSelectedColor({ hex, name })}
                             className="sr-only peer"
                           />
                           <span
