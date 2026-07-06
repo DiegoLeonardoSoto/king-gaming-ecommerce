@@ -1,0 +1,20 @@
+import NavLinks from "./NavLinks";
+import UserMenu from "./UserMenu";
+import CartButton from "./CartButton";
+
+export default function NavBarDesktop() {
+  return (
+    <>
+      <div className="hidden md:flex md:items-center md:w-auto md:order-1">
+        <NavLinks />
+      </div>
+
+      <div className="hidden md:flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+        <div className="flex gap-3">
+          <UserMenu />
+          <CartButton />
+        </div>
+      </div>
+    </>
+  );
+}
