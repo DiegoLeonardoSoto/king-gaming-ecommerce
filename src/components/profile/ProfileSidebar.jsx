@@ -7,9 +7,9 @@ const tabs = [
 
 export default function ProfileSidebar({ activeTab, onTabChange }) {
   return (
-    <aside className="h-full flex flex-col items-center gap-6">
-      <div className="w-20 h-20 mt-8 rounded-full bg-surface grid place-items-center">
-        <IconUser size={36} stroke={1.5} className="text-text-secondary" />
+    <aside className="h-full flex flex-col items-center gap-6 bg-surface">
+      <div className="w-20 h-20 mt-8 rounded-full bg-background text-white grid place-items-center">
+        <IconUser size={36} stroke={1.5} />
       </div>
 
       <nav className="w-full flex flex-col">

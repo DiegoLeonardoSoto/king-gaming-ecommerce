@@ -2,34 +2,19 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { checkoutSchema } from "@/schemas/checkoutSchema";
 import { useUserContext } from "@/contexts/userContext";
-
-const inputClass =
-  "w-full border border-surface rounded-md p-2 text-sm text-background placeholder:text-text-secondary focus:outline-none focus:border-brand transition-colors";
-
-const errorClass = "text-red-500 text-xs mt-1";
+import FormField from "@/components/ui/FormField";
 
 function formatCardNumber(value) {
   const digits = value.replace(/\D/g, "").slice(0, 16);
   return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
 }
 
-function Field({ label, name, type = "text", placeholder, register, error, ...rest }) {
-  return (
-    <div>
-      <label htmlFor={name} className="block text-sm text-text-secondary mb-1">
-        {label}
-      </label>
-      <input
-        id={name}
-        type={type}
-        placeholder={placeholder}
-        {...register(name)}
-        {...rest}
-        className={`${inputClass} ${error ? "border-red-500" : ""}`}
-      />
-      {error && <p className={errorClass}>{error.message}</p>}
-    </div>
-  );
+function formatExpiry(value) {
+  const digits = value.replace(/\D/g, "").slice(0, 4);
+  if (digits.length > 2) {
+    return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  }
+  return digits;
 }
 
 export default function CheckoutForm({ onSubmit, isProcessing = false }) {
@@ -64,7 +49,7 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
             Dirección de envío
           </legend>
           <div className="flex flex-col gap-4">
-            <Field
+            <FormField
               label="Dirección"
               name="address"
               placeholder="Av. Corrientes 1234"
@@ -72,14 +57,14 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
               error={errors.address}
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Field
+              <FormField
                 label="Ciudad"
                 name="city"
                 placeholder="Buenos Aires"
                 register={register}
                 error={errors.city}
               />
-              <Field
+              <FormField
                 label="Código postal"
                 name="zip"
                 placeholder="1000"
@@ -116,15 +101,15 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
                     onChange={(e) =>
                       field.onChange(formatCardNumber(e.target.value))
                     }
-                    className={`${inputClass} ${errors.cardNumber ? "border-red-500" : ""}`}
+                    className={`w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors ${errors.cardNumber ? "border-danger" : ""}`}
                   />
                 )}
               />
               {errors.cardNumber && (
-                <p className={errorClass}>{errors.cardNumber.message}</p>
+                <p className="text-danger text-xs mt-1 font-body">{errors.cardNumber.message}</p>
               )}
             </div>
-            <Field
+            <FormField
               label="Nombre en la tarjeta"
               name="cardName"
               placeholder="JUAN PEREZ"
@@ -132,15 +117,35 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
               error={errors.cardName}
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Field
-                label="Vencimiento"
-                name="expiry"
-                placeholder="MM/YY"
-                maxLength={5}
-                register={register}
-                error={errors.expiry}
-              />
-              <Field
+              <div>
+                <label
+                  htmlFor="expiry"
+                  className="block text-sm text-text-secondary mb-1"
+                >
+                  Vencimiento
+                </label>
+                <Controller
+                  name="expiry"
+                  control={control}
+                  render={({ field }) => (
+                    <input
+                      id="expiry"
+                      type="text"
+                      inputMode="numeric"
+                      placeholder="MM/YY"
+                      value={field.value}
+                      onChange={(e) =>
+                        field.onChange(formatExpiry(e.target.value))
+                      }
+                      className={`w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors ${errors.expiry ? "border-danger" : ""}`}
+                    />
+                  )}
+                />
+                {errors.expiry && (
+                  <p className="text-danger text-xs mt-1 font-body">{errors.expiry.message}</p>
+                )}
+              </div>
+              <FormField
                 label="CVV"
                 name="cvv"
                 placeholder="123"

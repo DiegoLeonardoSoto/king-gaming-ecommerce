@@ -113,7 +113,6 @@ const reducer = (state, action) => {
         items: {},
         quantity: 0,
         total: 0,
-        isOpen: true,
       };
     default:
       return state;

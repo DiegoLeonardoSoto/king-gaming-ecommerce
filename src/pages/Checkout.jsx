@@ -25,15 +25,19 @@ export default function Checkout() {
   const handleSubmit = async (data) => {
     setIsSubmitting(true);
     try {
-      await addDoc(collection(db, "users", user.uid, "orders"), {
+      const orderItems = cart.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        image: item.productImages?.[0] || null,
+        slug: item.slug || null,
+        selectedColor: item.selectedColor || null,
+      }));
+
+      const orderData = {
         userId: user.uid,
-        items: cart.map((item) => ({
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          quantity: item.quantity,
-          selectedColor: item.selectedColor || null,
-        })),
+        items: orderItems,
         total: totalPriceCart,
         shipping: {
           address: data.address,
@@ -47,14 +51,17 @@ export default function Checkout() {
         status: "pending",
         estimatedDelivery: estimatedDelivery.toISOString(),
         createdAt: serverTimestamp(),
-      });
+      };
+
+      const docRef = await addDoc(
+        collection(db, "users", user.uid, "orders"),
+        orderData,
+      );
 
       clearFromCart();
-      sileo.success({
-        title: "¡Pedido realizado!",
-        description: "Tu orden fue creada con éxito.",
+      navigate(`/checkout/${docRef.id}`, {
+        state: { ...orderData, createdAt: null },
       });
-      navigate("/profile");
     } catch {
       sileo.error({
         title: "Error",

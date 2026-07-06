@@ -13,7 +13,13 @@ export const checkoutSchema = z.object({
   expiry: z
     .string()
     .min(1, "La fecha de vencimiento es obligatoria")
-    .regex(/^(0[1-9]|1[0-2])\/\d{2}$/, "Formato MM/YY"),
+    .transform((val) => val.replace(/\D/g, ""))
+    .pipe(
+      z
+        .string()
+        .length(4, "Debe tener 4 dígitos")
+        .regex(/^(0[1-9]|1[0-2])\d{2}$/, "Mes o año inválido"),
+    ),
   cvv: z
     .string()
     .min(1, "El CVV es obligatorio")

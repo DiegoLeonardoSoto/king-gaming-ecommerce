@@ -10,6 +10,7 @@ import { auth } from "@/services/firebase";
 import { sileo } from "sileo";
 import { IconBrandGoogle } from "@tabler/icons-react";
 import { loginSchema } from "@/schemas/loginSchema";
+import FormField from "@/components/ui/FormField";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -81,48 +82,28 @@ export default function Login() {
 
           {/* Email */}
           <div className="mb-4">
-            <label
-              htmlFor="email"
-              className="block text-sm font-heading text-background mb-1"
-            >
-              Email
-            </label>
-            <input
-              id="email"
+            <FormField
+              label="Email"
+              name="email"
               type="email"
-              autoComplete="email"
-              {...register("email")}
-              className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
               placeholder="tuemail@ejemplo.com"
+              autoComplete="email"
+              register={register}
+              error={errors.email}
             />
-            {errors.email && (
-              <p className="text-danger text-xs mt-1 font-body">
-                {errors.email.message}
-              </p>
-            )}
           </div>
 
           {/* Password */}
           <div className="mb-6">
-            <label
-              htmlFor="password"
-              className="block text-sm font-heading text-background mb-1"
-            >
-              Contraseña
-            </label>
-            <input
-              id="password"
+            <FormField
+              label="Contraseña"
+              name="password"
               type="password"
-              autoComplete="current-password"
-              {...register("password")}
-              className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
               placeholder="••••••"
+              autoComplete="current-password"
+              register={register}
+              error={errors.password}
             />
-            {errors.password && (
-              <p className="text-danger text-xs mt-1 font-body">
-                {errors.password.message}
-              </p>
-            )}
           </div>
 
           {/* Submit */}

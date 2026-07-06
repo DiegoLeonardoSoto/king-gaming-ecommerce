@@ -12,6 +12,7 @@ import { doc, setDoc } from "firebase/firestore";
 import { sileo } from "sileo";
 import { IconBrandGoogle } from "@tabler/icons-react";
 import { signUpSchema } from "@/schemas/signUpSchema";
+import FormField from "@/components/ui/FormField";
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -101,189 +102,89 @@ export default function SignUp() {
 
           {/* Nombre y Apellido */}
           <div className="grid grid-cols-2 gap-4 mb-4">
-            <div>
-              <label
-                htmlFor="firstName"
-                className="block text-sm font-heading text-background mb-1"
-              >
-                Nombre
-              </label>
-              <input
-                id="firstName"
-                type="text"
-                autoComplete="given-name"
-                {...register("firstName")}
-                className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
-                placeholder="Juan"
-              />
-              {errors.firstName && (
-                <p className="text-danger text-xs mt-1 font-body">
-                  {errors.firstName.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="lastName"
-                className="block text-sm font-heading text-background mb-1"
-              >
-                Apellido
-              </label>
-              <input
-                id="lastName"
-                type="text"
-                autoComplete="family-name"
-                {...register("lastName")}
-                className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
-                placeholder="Pérez"
-              />
-              {errors.lastName && (
-                <p className="text-danger text-xs mt-1 font-body">
-                  {errors.lastName.message}
-                </p>
-              )}
-            </div>
+            <FormField
+              label="Nombre"
+              name="firstName"
+              placeholder="Juan"
+              autoComplete="given-name"
+              register={register}
+              error={errors.firstName}
+            />
+            <FormField
+              label="Apellido"
+              name="lastName"
+              placeholder="Pérez"
+              autoComplete="family-name"
+              register={register}
+              error={errors.lastName}
+            />
           </div>
 
           {/* Email */}
           <div className="mb-4">
-            <label
-              htmlFor="email"
-              className="block text-sm font-heading text-background mb-1"
-            >
-              Email
-            </label>
-            <input
-              id="email"
+            <FormField
+              label="Email"
+              name="email"
               type="email"
-              autoComplete="email"
-              {...register("email")}
-              className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
               placeholder="tuemail@ejemplo.com"
+              autoComplete="email"
+              register={register}
+              error={errors.email}
             />
-            {errors.email && (
-              <p className="text-danger text-xs mt-1 font-body">
-                {errors.email.message}
-              </p>
-            )}
           </div>
 
           {/* Password y Confirmar */}
           <div className="grid grid-cols-2 gap-4 mb-4">
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-heading text-background mb-1"
-              >
-                Contraseña
-              </label>
-              <input
-                id="password"
-                type="password"
-                autoComplete="new-password"
-                {...register("password")}
-                className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
-                placeholder="••••••"
-              />
-              {errors.password && (
-                <p className="text-danger text-xs mt-1 font-body">
-                  {errors.password.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="confirmPassword"
-                className="block text-sm font-heading text-background mb-1"
-              >
-                Confirmar
-              </label>
-              <input
-                id="confirmPassword"
-                type="password"
-                autoComplete="new-password"
-                {...register("confirmPassword")}
-                className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
-                placeholder="••••••"
-              />
-              {errors.confirmPassword && (
-                <p className="text-danger text-xs mt-1 font-body">
-                  {errors.confirmPassword.message}
-                </p>
-              )}
-            </div>
+            <FormField
+              label="Contraseña"
+              name="password"
+              type="password"
+              placeholder="••••••"
+              autoComplete="new-password"
+              register={register}
+              error={errors.password}
+            />
+            <FormField
+              label="Confirmar"
+              name="confirmPassword"
+              type="password"
+              placeholder="••••••"
+              autoComplete="new-password"
+              register={register}
+              error={errors.confirmPassword}
+            />
           </div>
 
           {/* Dirección */}
           <div className="mb-4">
-            <label
-              htmlFor="address"
-              className="block text-sm font-heading text-background mb-1"
-            >
-              Dirección
-            </label>
-            <input
-              id="address"
-              type="text"
-              autoComplete="street-address"
-              {...register("address")}
-              className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+            <FormField
+              label="Dirección"
+              name="address"
               placeholder="Av. Corrientes 1234"
+              autoComplete="street-address"
+              register={register}
+              error={errors.address}
             />
-            {errors.address && (
-              <p className="text-danger text-xs mt-1 font-body">
-                {errors.address.message}
-              </p>
-            )}
           </div>
 
           {/* Ciudad y Código Postal */}
           <div className="grid grid-cols-2 gap-4 mb-6">
-            <div>
-              <label
-                htmlFor="city"
-                className="block text-sm font-heading text-background mb-1"
-              >
-                Ciudad
-              </label>
-              <input
-                id="city"
-                type="text"
-                autoComplete="address-level2"
-                {...register("city")}
-                className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
-                placeholder="Buenos Aires"
-              />
-              {errors.city && (
-                <p className="text-danger text-xs mt-1 font-body">
-                  {errors.city.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="zipCode"
-                className="block text-sm font-heading text-background mb-1"
-              >
-                Código Postal
-              </label>
-              <input
-                id="zipCode"
-                type="text"
-                autoComplete="postal-code"
-                {...register("zipCode")}
-                className="w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
-                placeholder="1425"
-              />
-              {errors.zipCode && (
-                <p className="text-danger text-xs mt-1 font-body">
-                  {errors.zipCode.message}
-                </p>
-              )}
-            </div>
+            <FormField
+              label="Ciudad"
+              name="city"
+              placeholder="Buenos Aires"
+              autoComplete="address-level2"
+              register={register}
+              error={errors.city}
+            />
+            <FormField
+              label="Código Postal"
+              name="zipCode"
+              placeholder="1425"
+              autoComplete="postal-code"
+              register={register}
+              error={errors.zipCode}
+            />
           </div>
 
           {/* Submit */}

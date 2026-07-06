@@ -5,32 +5,7 @@ import { db } from "@/services/firebase";
 import { useUserContext } from "@/contexts/userContext";
 import { profileSchema } from "@/schemas/profileSchema";
 import { sileo } from "sileo";
-
-const inputClass =
-  "w-full px-4 py-3 rounded-md border border-text-secondary/30 text-background font-body text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors";
-
-function Field({ label, id, type = "text", register, error, disabled }) {
-  return (
-    <div>
-      <label
-        htmlFor={id}
-        className="block text-sm font-heading text-background mb-1"
-      >
-        {label}
-      </label>
-      <input
-        id={id}
-        type={type}
-        disabled={disabled}
-        {...register(id)}
-        className={`${inputClass} ${disabled ? "bg-surface text-text-secondary cursor-not-allowed" : ""} ${error ? "border-red-500" : ""}`}
-      />
-      {error && (
-        <p className="text-red-500 text-xs mt-1 font-body">{error.message}</p>
-      )}
-    </div>
-  );
-}
+import FormField from "@/components/ui/FormField";
 
 export default function PersonalDataForm() {
   const { user, setUser } = useUserContext();
@@ -75,15 +50,15 @@ export default function PersonalDataForm() {
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-          <Field
+          <FormField
             label="Nombre"
-            id="firstName"
+            name="firstName"
             register={register}
             error={errors.firstName}
           />
-          <Field
+          <FormField
             label="Apellido"
-            id="lastName"
+            name="lastName"
             register={register}
             error={errors.lastName}
           />
@@ -101,7 +76,7 @@ export default function PersonalDataForm() {
             type="email"
             disabled
             value={user?.email || ""}
-            className={`${inputClass} bg-surface text-text-secondary cursor-not-allowed`}
+            className="w-full px-4 py-3 rounded-md border border-text-secondary/30 bg-surface text-text-secondary cursor-not-allowed font-body text-sm"
           />
           <p className="text-xs text-text-secondary mt-1 font-body">
             El email no se puede modificar.
@@ -109,24 +84,24 @@ export default function PersonalDataForm() {
         </div>
 
         <div className="mb-4">
-          <Field
+          <FormField
             label="Dirección"
-            id="address"
+            name="address"
             register={register}
             error={errors.address}
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-          <Field
+          <FormField
             label="Ciudad"
-            id="city"
+            name="city"
             register={register}
             error={errors.city}
           />
-          <Field
+          <FormField
             label="Código Postal"
-            id="zipCode"
+            name="zipCode"
             register={register}
             error={errors.zipCode}
           />
