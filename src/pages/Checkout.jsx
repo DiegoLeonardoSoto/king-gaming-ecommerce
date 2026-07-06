@@ -1,3 +1,125 @@
+import { useCartContext } from "@/contexts/cartContext";
+import { useUserContext } from "@/contexts/userContext";
+import { formatPrice } from "@/utilities/formatPrice";
+import { Link } from "react-router-dom";
+import CheckoutForm from "@/components/checkout/CheckoutForm";
+import ContentContainer from "@/layout/ContentContainer";
+
 export default function Checkout() {
-  return <h1 className="font-heading text-brand">Checkout</h1>;
+  const { cart, totalPriceCart, quantityCart } = useCartContext();
+  const { user } = useUserContext();
+  const isLoggedIn = !!user;
+
+  const handleSubmit = (data) => {
+    // TODO: procesar pago con los datos del formulario
+    console.log(data);
+  };
+
+  const isEmpty = cart.length === 0;
+
+  return (
+    <ContentContainer>
+      <section className="w-full">
+        <h1 className="font-heading text-3xl font-bold uppercase text-background mb-8">
+          Checkout
+        </h1>
+
+        {isEmpty ? (
+          <div className="flex flex-col items-center justify-center gap-6 py-16">
+            <p className="text-text-secondary text-lg">
+              No tenés productos en el carrito.
+            </p>
+            <Link
+              to="/products"
+              className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
+            >
+              Ver productos
+            </Link>
+          </div>
+        ) : (
+          <div className="flex flex-col lg:flex-row gap-8">
+            {!isLoggedIn ? (
+              <div className="flex-1 flex flex-col items-center justify-center gap-6 py-16 bg-white p-6 rounded-md border border-surface">
+                <p className="text-text-secondary text-lg text-center">
+                  Es necesario iniciar sesión para continuar con la compra.
+                </p>
+                <Link
+                  to="/login"
+                  state={{ from: "/checkout" }}
+                  className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
+                >
+                  INICIAR SESION
+                </Link>
+              </div>
+            ) : (
+              <CheckoutForm onSubmit={handleSubmit} />
+            )}
+
+            {/* Resumen del carrito */}
+            <div className="flex-1">
+              <div className="bg-white p-6 rounded-md border border-surface sticky top-28">
+                <h2 className="font-heading font-semibold uppercase text-lg text-background mb-4">
+                  Tu pedido
+                </h2>
+
+                <ul className="flex flex-col gap-3 mb-4">
+                  {cart.map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex justify-between items-start"
+                    >
+                      <div className="flex gap-3 min-w-0">
+                        <div className="w-12 h-12 shrink-0">
+                          <img
+                            src={item.productImages[0]}
+                            alt={item.name}
+                            className="w-full h-full object-cover rounded-md"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-background truncate">
+                            {item.name}
+                          </p>
+                          {item.selectedColor && (
+                            <p className="text-xs text-text-secondary">
+                              Color: {item.selectedColor.name}{" "}
+                              <span
+                                className="inline-block w-3 h-3 rounded-full border border-surface align-middle"
+                                style={{
+                                  backgroundColor: item.selectedColor.hex,
+                                }}
+                              />
+                            </p>
+                          )}
+                          <p className="text-xs text-text-secondary">
+                            Cantidad: {item.quantity}
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-sm font-semibold text-background whitespace-nowrap ml-3">
+                        {formatPrice(item.price * item.quantity)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <hr className="text-surface mb-4" />
+
+                <div className="flex flex-col gap-2">
+                  <div className="flex justify-between text-text-secondary text-sm">
+                    <span>Unidades</span>
+                    <span>{quantityCart}</span>
+                  </div>
+                  <div className="flex justify-between text-xl font-heading font-bold text-background">
+                    <span>Total</span>
+                    <span>{totalPriceCart}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+    </ContentContainer>
+  );
 }

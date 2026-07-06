@@ -6,6 +6,7 @@ import "sileo/styles.css";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
+import CartView from "./pages/CartView";
 import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:slugProduct" element={<ProductDetail />} />
+        <Route path="/cart" element={<CartView />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/about" element={<About />} />
         <Route path="/profile" element={<Profile />} />

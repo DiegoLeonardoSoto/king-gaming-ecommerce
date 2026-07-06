@@ -4,7 +4,7 @@ const dictionaryPath = {
   products: "Productos",
   profile: "Perfil",
   about: "Sobre nosotros",
-  checkout: "Pago",
+  cart: "Carrito",
 };
 
 export function useBreadcrum() {
