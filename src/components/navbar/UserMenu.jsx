@@ -30,13 +30,13 @@ export default function UserMenu() {
   return (
     <div className="relative group">
       <div
-        className={` h-10 grid place-items-center rounded-full transition-colors duration-200 cursor-pointer hover:bg-brand hover:text-white group-hover:bg-brand group-hover:text-white ${
+        className={` grid place-items-center rounded-full transition-colors duration-200 cursor-pointer hover:bg-brand hover:text-white group-hover:bg-brand group-hover:text-white ${
           isLoggedIn ? "bg-surface text-background py-2 px-4" : "w-10 p-2 "
         }`}
       >
         {isLoggedIn ? (
-          <span className="flex gap-2 uppercase">
-            {user.firstName} <IconUser />
+          <span className="flex gap-2 justify-center items-center">
+            {user.firstName} <IconUser className="h-5" />
           </span>
         ) : (
           <IconUserOff />
