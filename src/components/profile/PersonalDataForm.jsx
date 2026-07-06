@@ -68,8 +68,8 @@ export default function PersonalDataForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex-1">
-      <div className="bg-white rounded-md border border-surface p-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex-1 h-full">
+      <div className="bg-white border border-surface p-6  h-full">
         <h2 className="font-heading text-xl font-bold uppercase text-background mb-6">
           Datos personales
         </h2>

@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 
 export default function PurchaseHistory() {
   return (
-    <div className="flex-1">
-      <div className="bg-white rounded-md border border-surface p-6">
+    <div className="flex-1 h-full">
+      <div className="bg-white border border-surface p-6 h-full">
         <h2 className="font-heading text-xl font-bold uppercase text-background mb-6">
           Mis compras
         </h2>

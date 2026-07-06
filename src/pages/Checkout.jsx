@@ -1,21 +1,69 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { db } from "@/services/firebase";
 import { useCartContext } from "@/contexts/cartContext";
 import { useUserContext } from "@/contexts/userContext";
 import { formatPrice } from "@/utilities/formatPrice";
 import { Link } from "react-router-dom";
+import { sileo } from "sileo";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import ContentContainer from "@/layout/ContentContainer";
 
 export default function Checkout() {
-  const { cart, totalPriceCart, quantityCart } = useCartContext();
+  const navigate = useNavigate();
+  const { cart, totalPriceCart, quantityCart, clearFromCart } =
+    useCartContext();
   const { user } = useUserContext();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const isLoggedIn = !!user;
-
-  const handleSubmit = (data) => {
-    // TODO: procesar pago con los datos del formulario
-    console.log(data);
-  };
-
   const isEmpty = cart.length === 0;
+
+  const estimatedDelivery = new Date();
+  estimatedDelivery.setDate(estimatedDelivery.getDate() + 7);
+
+  const handleSubmit = async (data) => {
+    setIsSubmitting(true);
+    try {
+      await addDoc(collection(db, "users", user.uid, "orders"), {
+        userId: user.uid,
+        items: cart.map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+          selectedColor: item.selectedColor || null,
+        })),
+        total: totalPriceCart,
+        shipping: {
+          address: data.address,
+          city: data.city,
+          zip: data.zip,
+        },
+        payment: {
+          cardName: data.cardName,
+          cardLastFour: data.cardNumber.slice(-4),
+        },
+        status: "pending",
+        estimatedDelivery: estimatedDelivery.toISOString(),
+        createdAt: serverTimestamp(),
+      });
+
+      clearFromCart();
+      sileo.success({
+        title: "¡Pedido realizado!",
+        description: "Tu orden fue creada con éxito.",
+      });
+      navigate("/profile");
+    } catch {
+      sileo.error({
+        title: "Error",
+        description: "No se pudo procesar el pedido. Intentá de nuevo.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <ContentContainer>
@@ -52,7 +100,10 @@ export default function Checkout() {
                 </Link>
               </div>
             ) : (
-              <CheckoutForm onSubmit={handleSubmit} />
+              <CheckoutForm
+                onSubmit={handleSubmit}
+                isProcessing={isSubmitting}
+              />
             )}
 
             {/* Resumen del carrito */}
@@ -113,6 +164,17 @@ export default function Checkout() {
                   <div className="flex justify-between text-xl font-heading font-bold text-background">
                     <span>Total</span>
                     <span>{totalPriceCart}</span>
+                  </div>
+                  <hr className="text-surface" />
+                  <div className="flex justify-between text-text-secondary text-sm">
+                    <span>Entrega estimada</span>
+                    <span>
+                      {estimatedDelivery.toLocaleDateString("es-AR", {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                      })}
+                    </span>
                   </div>
                 </div>
               </div>

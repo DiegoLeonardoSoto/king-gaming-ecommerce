@@ -41,12 +41,9 @@ export default function Profile() {
           Mi Perfil
         </h1>
 
-        <div className="flex flex-col md:flex-row gap-8">
+        <div className="flex flex-col md:flex-row h-168">
           <div className="md:w-64 shrink-0">
-            <ProfileSidebar
-              activeTab={activeTab}
-              onTabChange={setActiveTab}
-            />
+            <ProfileSidebar activeTab={activeTab} onTabChange={setActiveTab} />
           </div>
 
           <div className="flex-1 min-w-0">
