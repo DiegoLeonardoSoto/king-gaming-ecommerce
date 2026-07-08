@@ -13,6 +13,7 @@ import { sileo } from "sileo";
 import { IconBrandGoogle } from "@tabler/icons-react";
 import { signUpSchema } from "@/schemas/signUpSchema";
 import FormField from "@/components/ui/FormField";
+import Button from "@/components/ui/Button";
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -188,13 +189,9 @@ export default function SignUp() {
           </div>
 
           {/* Submit */}
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-3 bg-background text-white rounded-md font-heading uppercase text-sm font-semibold tracking-wide hover:bg-brand transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
+          <Button type="submit" disabled={isSubmitting} fullWidth>
             {isSubmitting ? "Creando cuenta..." : "CREAR CUENTA"}
-          </button>
+          </Button>
 
           {/* Divider */}
           <div className="flex items-center gap-4 my-6">
@@ -206,14 +203,15 @@ export default function SignUp() {
           </div>
 
           {/* Google */}
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            fullWidth
             onClick={handleGoogleSignUp}
-            className="w-full py-3 border-2 border-text-secondary/30 text-background rounded-md font-heading uppercase text-sm font-semibold tracking-wide hover:border-background transition-colors duration-200 cursor-pointer flex items-center justify-center gap-2"
           >
             <IconBrandGoogle size={20} />
             Registrarse con Google
-          </button>
+          </Button>
 
           {/* Login link */}
           <p className="text-center text-sm text-text-secondary font-body mt-6">

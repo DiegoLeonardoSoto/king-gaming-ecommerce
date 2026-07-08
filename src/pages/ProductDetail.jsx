@@ -18,6 +18,8 @@ import {
 import { useState, Fragment, useEffect } from "react";
 import { useCartContext } from "@/contexts/cartContext";
 import { sileo } from "sileo";
+import Button from "@/components/ui/Button"
+import ButtonLink from "@/components/ui/ButtonLink";
 
 export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
@@ -86,12 +88,9 @@ export default function ProductDetail() {
         <p className="text-text-secondary text-xl">
           El producto que buscás no existe o fue eliminado.
         </p>
-        <Link
-          to="/products"
-          className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
-        >
+        <ButtonLink to="/products">
           Ver todos los productos
-        </Link>
+        </ButtonLink>
       </div>
     );
   }
@@ -200,13 +199,10 @@ export default function ProductDetail() {
                       Producto sin stock
                     </button>
                   ) : (
-                    <button
-                      onClick={handleAddToCart}
-                      className="flex-3 flex w-full bg-background text-white rounded-md justify-center items-center font-heading gap-4 uppercase font-bold hover:bg-brand hover:cursor-pointer transition-all duration-200"
-                    >
+                    <Button onClick={handleAddToCart} fullWidth>
                       Añadir al carrito
                       <IconShoppingCartUp stroke={2} />
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>

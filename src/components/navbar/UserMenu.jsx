@@ -8,8 +8,7 @@ import { sileo } from "sileo";
 export default function UserMenu() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useUserContext();
-  const isLoggedIn = !!user;
+  const { user, isLoggedIn } = useUserContext();
 
   const handleLogout = async () => {
     try {

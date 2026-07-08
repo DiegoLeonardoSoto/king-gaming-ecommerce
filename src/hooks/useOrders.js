@@ -1,5 +1,12 @@
-import { useEffect, useReducer } from "react";
-import { collection, query, orderBy, getDocs } from "firebase/firestore";
+import { useEffect, useReducer, useState, useMemo } from "react";
+import {
+  collection,
+  query,
+  orderBy,
+  getDocs,
+  addDoc,
+  serverTimestamp,
+} from "firebase/firestore";
 import { db } from "@/services/firebase";
 
 const initialState = {
@@ -21,8 +28,16 @@ function reducer(state, action) {
   }
 }
 
+function getEstimatedDelivery() {
+  const d = new Date();
+  d.setDate(d.getDate() + 7);
+  return d;
+}
+
 export function useOrders(user) {
   const [state, dispatch] = useReducer(reducer, initialState);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const estimatedDelivery = useMemo(() => getEstimatedDelivery(), []);
 
   useEffect(() => {
     if (!user?.uid) {
@@ -59,5 +74,47 @@ export function useOrders(user) {
     };
   }, [user?.uid]);
 
-  return state;
+  async function createOrder({ cart, totalPriceCart, data }) {
+    setIsSubmitting(true);
+
+    const orderItems = cart.map((item) => ({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      quantity: item.quantity,
+      image: item.productImages?.[0] || null,
+      slug: item.slug || null,
+      selectedColor: item.selectedColor || null,
+    }));
+
+    const orderData = {
+      userId: user.uid,
+      items: orderItems,
+      total: totalPriceCart,
+      shipping: {
+        address: data.address,
+        city: data.city,
+        zip: data.zip,
+      },
+      payment: {
+        cardName: data.cardName,
+        cardLastFour: data.cardNumber.slice(-4),
+      },
+      status: "pending",
+      estimatedDelivery: estimatedDelivery.toISOString(),
+      createdAt: serverTimestamp(),
+    };
+
+    try {
+      const docRef = await addDoc(
+        collection(db, "users", user.uid, "orders"),
+        orderData,
+      );
+      return { docRef, orderData };
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return { ...state, estimatedDelivery, createOrder, isSubmitting };
 }

@@ -1,74 +1,37 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "@/services/firebase";
 import { useCartContext } from "@/contexts/cartContext";
 import { useUserContext } from "@/contexts/userContext";
 import { formatPrice } from "@/utilities/formatPrice";
-import { Link } from "react-router-dom";
+import { formatDate } from "@/utilities/formatDate";
 import { sileo } from "sileo";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import ContentContainer from "@/layout/ContentContainer";
+import ButtonLink from "@/components/ui/ButtonLink";
+import { useOrders } from "@/hooks/useOrders";
 
 export default function Checkout() {
   const navigate = useNavigate();
-  const { cart, totalPriceCart, quantityCart, clearFromCart } =
+  const { cart, isEmpty, totalPriceCart, quantityCart, clearFromCart } =
     useCartContext();
-  const { user } = useUserContext();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const isLoggedIn = !!user;
-  const isEmpty = cart.length === 0;
-
-  const estimatedDelivery = new Date();
-  estimatedDelivery.setDate(estimatedDelivery.getDate() + 7);
+  const { user, isLoggedIn } = useUserContext();
+  const { createOrder, isSubmitting, estimatedDelivery } = useOrders(user);
 
   const handleSubmit = async (data) => {
-    setIsSubmitting(true);
     try {
-      const orderItems = cart.map((item) => ({
-        id: item.id,
-        name: item.name,
-        price: item.price,
-        quantity: item.quantity,
-        image: item.productImages?.[0] || null,
-        slug: item.slug || null,
-        selectedColor: item.selectedColor || null,
-      }));
-
-      const orderData = {
-        userId: user.uid,
-        items: orderItems,
-        total: totalPriceCart,
-        shipping: {
-          address: data.address,
-          city: data.city,
-          zip: data.zip,
-        },
-        payment: {
-          cardName: data.cardName,
-          cardLastFour: data.cardNumber.slice(-4),
-        },
-        status: "pending",
-        estimatedDelivery: estimatedDelivery.toISOString(),
-        createdAt: serverTimestamp(),
-      };
-
-      const docRef = await addDoc(
-        collection(db, "users", user.uid, "orders"),
-        orderData,
-      );
-
+      const { docRef, orderData } = await createOrder({
+        cart,
+        totalPriceCart,
+        data,
+      });
       clearFromCart();
       navigate(`/checkout/${docRef.id}`, {
         state: { ...orderData, createdAt: null },
       });
-    } catch {
+    } catch (e) {
       sileo.error({
         title: "Error",
-        description: "No se pudo procesar el pedido. Intentá de nuevo.",
+        message: e.message,
       });
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -84,12 +47,7 @@ export default function Checkout() {
             <p className="text-text-secondary text-lg">
               No tenés productos en el carrito.
             </p>
-            <Link
-              to="/products"
-              className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
-            >
-              Ver productos
-            </Link>
+            <ButtonLink to="/products">Ver productos</ButtonLink>
           </div>
         ) : (
           <div className="flex flex-col lg:flex-row gap-8">
@@ -98,13 +56,9 @@ export default function Checkout() {
                 <p className="text-text-secondary text-lg text-center">
                   Es necesario iniciar sesión para continuar con la compra.
                 </p>
-                <Link
-                  to="/login"
-                  state={{ from: "/checkout" }}
-                  className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
-                >
+                <ButtonLink to="/login" state={{ from: "/checkout" }}>
                   INICIAR SESION
-                </Link>
+                </ButtonLink>
               </div>
             ) : (
               <CheckoutForm
@@ -115,7 +69,7 @@ export default function Checkout() {
 
             {/* Resumen del carrito */}
             <div className="flex-1">
-              <div className="bg-white p-6 rounded-md border border-surface sticky top-28">
+              <div className="bg-white p-6 rounded-md border border-surface h-full top-28">
                 <h2 className="font-heading font-semibold uppercase text-lg text-background mb-4">
                   Tu pedido
                 </h2>
@@ -176,7 +130,7 @@ export default function Checkout() {
                   <div className="flex justify-between text-text-secondary text-sm">
                     <span>Entrega estimada</span>
                     <span>
-                      {estimatedDelivery.toLocaleDateString("es-AR", {
+                      {formatDate(estimatedDelivery, {
                         weekday: "long",
                         day: "numeric",
                         month: "long",

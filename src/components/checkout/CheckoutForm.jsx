@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { checkoutSchema } from "@/schemas/checkoutSchema";
 import { useUserContext } from "@/contexts/userContext";
 import FormField from "@/components/ui/FormField";
+import Button from "@/components/ui/Button";
 
 function formatCardNumber(value) {
   const digits = value.replace(/\D/g, "").slice(0, 16);
@@ -159,13 +160,9 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
           </div>
         </fieldset>
 
-        <button
-          type="submit"
-          disabled={isSubmitting || isProcessing}
-          className="w-full bg-background text-white font-heading uppercase font-bold p-3 rounded-md hover:bg-brand hover:cursor-pointer transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
+        <Button type="submit" disabled={isSubmitting || isProcessing} fullWidth>
           {isSubmitting || isProcessing ? "Procesando..." : "Realizar pedido"}
-        </button>
+        </Button>
       </div>
     </form>
   );

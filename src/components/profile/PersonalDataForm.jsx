@@ -6,6 +6,7 @@ import { useUserContext } from "@/contexts/userContext";
 import { profileSchema } from "@/schemas/profileSchema";
 import { sileo } from "sileo";
 import FormField from "@/components/ui/FormField";
+import Button from "@/components/ui/Button";
 
 export default function PersonalDataForm() {
   const { user, setUser } = useUserContext();
@@ -107,13 +108,9 @@ export default function PersonalDataForm() {
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={isSubmitting || !isDirty}
-          className="w-full sm:w-auto px-8 py-3 bg-background text-white rounded-md font-heading uppercase text-sm font-semibold tracking-wide hover:bg-brand transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-        >
+        <Button type="submit" disabled={isSubmitting || !isDirty}>
           {isSubmitting ? "Guardando..." : "Guardar cambios"}
-        </button>
+        </Button>
       </div>
     </form>
   );

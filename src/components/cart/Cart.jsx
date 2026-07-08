@@ -1,21 +1,21 @@
 import { IconX } from "@tabler/icons-react";
-import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import CartList from "./CartList";
 import EmptyCart from "./EmptyCart";
 import { useCartContext } from "@/contexts/cartContext";
+import Button from "@/components/ui/Button";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 export default function Cart() {
   const {
     isOpen,
     closeCart,
     cart,
+    isEmpty,
     totalPriceCart,
     quantityCart,
     clearFromCart,
   } = useCartContext();
-
-  const isEmpty = cart.length === 0;
 
   return (
     <motion.aside
@@ -51,30 +51,23 @@ export default function Cart() {
 
       {quantityCart > 0 ? (
         <>
-          <Link
-            to="/cart"
-            onClick={closeCart}
-            className="bg-brand text-white font-heading uppercase p-2 font-bold hover:cursor-pointer text-center block"
-          >
+          <ButtonLink to="/cart" onClick={closeCart} fullWidth>
             Iniciar compra
-          </Link>
+          </ButtonLink>
           {cart.length > 1 && (
-            <button
+            <Button
               onClick={clearFromCart}
-              className="bg-background text-white font-heading uppercase p-2 font-bold hover:bg-danger hover:cursor-pointer transition-all duration-200 mt-2"
+              fullWidth
+              className="mt-2 hover:bg-danger!"
             >
               Vaciar carrito
-            </button>
+            </Button>
           )}
         </>
       ) : (
-        <Link
-          to="/products"
-          onClick={closeCart}
-          className="bg-background text-white font-heading uppercase p-2 font-bold hover:bg-brand hover:cursor-pointer transition-all duration-200 text-center block"
-        >
+        <ButtonLink to="/products" onClick={closeCart} fullWidth>
           Explora nuestros productos
-        </Link>
+        </ButtonLink>
       )}
     </motion.aside>
   );

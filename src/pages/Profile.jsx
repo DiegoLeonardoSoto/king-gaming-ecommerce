@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { useUserContext } from "@/contexts/userContext";
 import ContentContainer from "@/layout/ContentContainer";
 import ProfileSidebar from "@/components/profile/ProfileSidebar";
 import PersonalDataForm from "@/components/profile/PersonalDataForm";
 import PurchaseHistory from "@/components/profile/PurchaseHistory";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 export default function Profile() {
-  const { user } = useUserContext();
+  const { user, isLoggedIn } = useUserContext();
   const [activeTab, setActiveTab] = useState("personal");
 
-  if (!user) {
+  if (!isLoggedIn) {
     return (
       <ContentContainer>
         <section className="w-full">
@@ -21,13 +21,9 @@ export default function Profile() {
             <p className="text-text-secondary text-lg text-center">
               Es necesario iniciar sesión para ver tu perfil.
             </p>
-            <Link
-              to="/login"
-              state={{ from: "/profile" }}
-              className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
-            >
+            <ButtonLink to="/login" state={{ from: "/profile" }}>
               INICIAR SESION
-            </Link>
+            </ButtonLink>
           </div>
         </section>
       </ContentContainer>

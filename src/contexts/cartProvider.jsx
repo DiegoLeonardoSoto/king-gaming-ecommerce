@@ -169,6 +169,7 @@ const CartProvider = ({ children }) => {
       value={{
         cart: Object.values(state.items),
         isOpen: state.isOpen,
+        isEmpty: state.quantity === 0,
         totalPriceCart: formatPrice(state.total),
         quantityCart: state.quantity,
         addToCart,

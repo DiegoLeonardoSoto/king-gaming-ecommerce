@@ -1,7 +1,9 @@
-import { Link, useLocation, Navigate } from "react-router-dom";
+import { useLocation, Navigate } from "react-router-dom";
 import { IconCircleCheck, IconTruckDelivery } from "@tabler/icons-react";
 import { formatPrice } from "@/utilities/formatPrice";
+import { formatDate } from "@/utilities/formatDate";
 import ContentContainer from "@/layout/ContentContainer";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 export default function Confirmation() {
   const location = useLocation();
@@ -12,7 +14,7 @@ export default function Confirmation() {
   }
 
   const deliveryDate = order.estimatedDelivery
-    ? new Date(order.estimatedDelivery).toLocaleDateString("es-AR", {
+    ? formatDate(order.estimatedDelivery, {
         weekday: "long",
         day: "numeric",
         month: "long",
@@ -117,18 +119,12 @@ export default function Confirmation() {
 
         {/* Acciones */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            to="/profile"
-            className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors text-center"
-          >
+          <ButtonLink to="/profile">
             Ver mis compras
-          </Link>
-          <Link
-            to="/products"
-            className="border-2 border-background text-background px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-background hover:text-white transition-colors text-center"
-          >
+          </ButtonLink>
+          <ButtonLink to="/products" variant="secondary">
             Seguir comprando
-          </Link>
+          </ButtonLink>
         </div>
       </section>
     </ContentContainer>

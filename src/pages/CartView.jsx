@@ -1,6 +1,6 @@
 import { useCartContext } from "@/contexts/cartContext";
 import { formatPrice } from "@/utilities/formatPrice";
-import { Link } from "react-router-dom";
+import ButtonLink from "@/components/ui/ButtonLink";
 import { IconTrash } from "@tabler/icons-react";
 import QuantityStepper from "@/components/product/QuantityStepper";
 import ContentContainer from "@/layout/ContentContainer";
@@ -8,14 +8,13 @@ import ContentContainer from "@/layout/ContentContainer";
 export default function CartView() {
   const {
     cart,
+    isEmpty,
     totalPriceCart,
     quantityCart,
     removeFromCart,
     increaseQuantity,
     decreaseQuantity,
   } = useCartContext();
-
-  const isEmpty = cart.length === 0;
 
   return (
     <ContentContainer>
@@ -32,12 +31,9 @@ export default function CartView() {
             <p className="text-text-secondary text-lg">
               Tu carrito está vacío.
             </p>
-            <Link
-              to="/products"
-              className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
-            >
+            <ButtonLink to="/products">
               Ver productos
-            </Link>
+            </ButtonLink>
           </div>
         ) : (
           <div className="flex flex-col lg:flex-row gap-8">
@@ -127,12 +123,9 @@ export default function CartView() {
                   </div>
                 </div>
 
-                <Link
-                  to="/checkout"
-                  className="w-full mt-6 bg-background text-white font-heading uppercase font-bold p-3 rounded-md hover:bg-brand hover:cursor-pointer transition-colors duration-200 text-center block"
-                >
+                <ButtonLink to="/checkout" fullWidth className="mt-6 text-center">
                   Ir a pagar
-                </Link>
+                </ButtonLink>
               </div>
             </div>
           </div>

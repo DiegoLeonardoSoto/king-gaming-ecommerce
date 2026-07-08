@@ -4,6 +4,7 @@ import { formatPrice } from "@/utilities/formatPrice";
 import { Link } from "react-router-dom";
 import { IconReceiptOff, IconLoader2 } from "@tabler/icons-react";
 import { formatDate } from "@/utilities/formatDate";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 const statusLabels = {
   pending: "Pendiente",
@@ -47,12 +48,9 @@ export default function PurchaseHistory() {
             <p className="text-text-secondary text-lg text-center font-body">
               Todavía no tenés compras.
             </p>
-            <Link
-              to="/products"
-              className="bg-background text-white px-8 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand transition-colors"
-            >
+            <ButtonLink to="/products">
               Ver productos
-            </Link>
+            </ButtonLink>
           </div>
         )}
 
@@ -64,10 +62,10 @@ export default function PurchaseHistory() {
                 : "—";
 
               const deliveryDate = order.estimatedDelivery
-                ? new Date(order.estimatedDelivery).toLocaleDateString(
-                    "es-AR",
-                    { day: "numeric", month: "long" },
-                  )
+                ? formatDate(order.estimatedDelivery, {
+                    day: "numeric",
+                    month: "long",
+                  })
                 : "—";
 
               const itemCount = order.items?.length || 0;

@@ -24,7 +24,7 @@ export default function QuantityCounter({
         <IconMinus stroke={2} />
       </button>
       <span className="border-x-2 grid place-items-center border-background flex-2">
-        <span className="font-heading text-lg text-background">
+        <span className="font-heading text-lg text-background px-4">
           {disabled ? 0 : value}
         </span>
       </span>
