@@ -1,6 +1,6 @@
 import NavLinks from "./NavLinks";
 import UserMenu from "./UserMenu";
-import CartButton from "./CartButton";
+import CartWidget from "./CartWidget";
 
 export default function NavBarDesktop() {
   return (
@@ -12,7 +12,7 @@ export default function NavBarDesktop() {
       <div className="hidden md:flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
         <div className="flex gap-3">
           <UserMenu />
-          <CartButton />
+          <CartWidget />
         </div>
       </div>
     </>

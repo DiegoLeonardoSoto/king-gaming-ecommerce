@@ -1,7 +1,7 @@
 import ContentContainer from "@/layout/ContentContainer";
-import ProductCarouselSkeleton from "@/components/product/ProductCarouselSkeleton";
+import ItemCarouselSkeleton from "@/components/item/ItemCarouselSkeleton";
 
-export default function ProductDetailSkeleton() {
+export default function ItemDetailSkeleton() {
   return (
     <div className="my-26 flex flex-col items-center">
       {/* ── Hero section: carrusel + info ── */}
@@ -10,7 +10,7 @@ export default function ProductDetailSkeleton() {
           <div className="flex w-full gap-4">
             {/* Carrusel */}
             <div className="flex-[1.5]">
-              <ProductCarouselSkeleton />
+              <ItemCarouselSkeleton />
             </div>
 
             {/* Info del producto */}

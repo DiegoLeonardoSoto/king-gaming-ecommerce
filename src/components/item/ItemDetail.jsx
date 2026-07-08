@@ -1,39 +1,25 @@
-import { useFetchProduct } from "@/hooks/useFetchProduct";
-import ContentContainer from "@/layout/ContentContainer";
-import ProductCarousel from "@/components/product/ProductCarousel";
-import ProductDetailSkeleton from "@/components/product/ProductDetailSkeleton";
-import QuantityCounter from "@/components/product/QuantityCounter";
+import { useState, Fragment, useEffect } from "react";
 import { formatPrice } from "@/utilities/formatPrice";
-import { useParams, Link } from "react-router-dom";
 import {
   IconShieldCheck,
   IconTruckDelivery,
   IconMinus,
   IconPlus,
-  IconShoppingCartUp,
   IconPackage,
   IconFileText,
   IconSettings,
 } from "@tabler/icons-react";
-import { useState, Fragment, useEffect } from "react";
-import { useCartContext } from "@/contexts/cartContext";
 import { sileo } from "sileo";
-import Button from "@/components/ui/Button"
-import ButtonLink from "@/components/ui/ButtonLink";
+import ItemCarousel from "@/components/item/ItemCarousel";
+import ItemCount from "@/components/item/ItemCount";
+import ContentContainer from "@/layout/ContentContainer";
 
-export default function ProductDetail() {
+export default function ItemDetail({ product, isOutOfStock, addToCart }) {
   const [quantity, setQuantity] = useState(1);
   const [boxOpen, setBoxOpen] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [specsOpen, setSpecsOpen] = useState(false);
   const [selectedColor, setSelectedColor] = useState(null);
-  const { addToCart } = useCartContext();
-
-  const { slugProduct } = useParams();
-
-  const {
-    state: { product, loading, error },
-  } = useFetchProduct({ slug: slugProduct });
 
   const {
     price,
@@ -48,7 +34,7 @@ export default function ProductDetail() {
     name,
     brand,
     stock,
-  } = product || {};
+  } = product;
 
   useEffect(() => {
     if (colors?.length > 0 && !selectedColor) {
@@ -56,10 +42,7 @@ export default function ProductDetail() {
     }
   }, [colors, selectedColor]);
 
-  const isOutOfStock = stock != null && stock <= 0;
-
   const handleAddToCart = () => {
-    if (!product) return;
     addToCart(product, quantity, selectedColor);
     sileo.success({
       title: "Agregado al carrito",
@@ -79,29 +62,13 @@ export default function ProductDetail() {
     });
   };
 
-  if (loading) return <ProductDetailSkeleton />;
-
-  if (!product) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-6 min-h-[50vh]">
-        <span className="text-8xl font-heading font-black text-brand">404</span>
-        <p className="text-text-secondary text-xl">
-          El producto que buscás no existe o fue eliminado.
-        </p>
-        <ButtonLink to="/products">
-          Ver todos los productos
-        </ButtonLink>
-      </div>
-    );
-  }
-
   return (
     <div className="flex flex-col items-center">
       <section>
         <ContentContainer>
           <div className="flex w-full gap-4">
             <div className="flex-[1.5]">
-              <ProductCarousel images={productImages} name={name} />
+              <ItemCarousel images={productImages} name={name} />
             </div>
             <div className="flex-1">
               <p className="uppercase text-text-secondary">{brand}</p>
@@ -183,28 +150,15 @@ export default function ProductDetail() {
                   Cantidad:
                 </label>
 
-                <div className="flex gap-5">
-                  <QuantityCounter
-                    value={quantity}
-                    onChange={setQuantity}
-                    max={stock}
-                    disabled={isOutOfStock}
-                  />
-
-                  {isOutOfStock ? (
-                    <button
-                      disabled
-                      className="flex-3 flex w-full bg-danger text-white rounded-md justify-center items-center font-heading uppercase font-bold cursor-not-allowed"
-                    >
-                      Producto sin stock
-                    </button>
-                  ) : (
-                    <Button onClick={handleAddToCart} fullWidth>
-                      Añadir al carrito
-                      <IconShoppingCartUp stroke={2} />
-                    </Button>
-                  )}
-                </div>
+                <ItemCount
+                  value={quantity}
+                  onChange={setQuantity}
+                  max={stock}
+                  disabled={isOutOfStock}
+                  product={product}
+                  selectedColor={selectedColor}
+                  onAddToCart={handleAddToCart}
+                />
               </div>
               <hr className="my-4 text-surface" />
 

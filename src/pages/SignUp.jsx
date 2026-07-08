@@ -7,8 +7,8 @@ import {
   GoogleAuthProvider,
   updateProfile,
 } from "firebase/auth";
-import { auth, db } from "@/services/firebase";
-import { doc, setDoc } from "firebase/firestore";
+import { auth } from "@/services/firebase";
+import { createUserProfile } from "@/services/createUserProfile";
 import { sileo } from "sileo";
 import { IconBrandGoogle } from "@tabler/icons-react";
 import { signUpSchema } from "@/schemas/signUpSchema";
@@ -39,7 +39,7 @@ export default function SignUp() {
         displayName: data.firstName,
       });
 
-      await setDoc(doc(db, "users", user.uid), {
+      await createUserProfile(user.uid, {
         firstName: data.firstName,
         lastName: data.lastName,
         email: data.email,
@@ -64,7 +64,13 @@ export default function SignUp() {
   const handleGoogleSignUp = async () => {
     try {
       const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
+      const result = await signInWithPopup(auth, provider);
+      await createUserProfile(result.user.uid, {
+        firstName: result._tokenResponse?.firstName || "",
+        lastName: result._tokenResponse?.lastName || "",
+        email: result.user.email,
+      });
+
       sileo.success({
         title: "¡Bienvenido!",
         description: "Iniciaste sesión con Google.",

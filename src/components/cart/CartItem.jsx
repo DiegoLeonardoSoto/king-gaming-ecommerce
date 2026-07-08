@@ -2,7 +2,7 @@ import { useCartContext } from "@/contexts/cartContext";
 import { formatPrice } from "@/utilities/formatPrice";
 import { IconTrash } from "@tabler/icons-react";
 
-export default function ItemCart({ item }) {
+export default function CartItem({ item }) {
   const { removeFromCart } = useCartContext();
 
   return (

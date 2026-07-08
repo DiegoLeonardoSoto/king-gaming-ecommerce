@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { IconMenu2 } from "@tabler/icons-react";
-import CartButton from "./CartButton";
+import CartWidget from "./CartWidget";
 import MobileSidebar from "./MobileSidebar";
 
 export default function NavBarMobile() {
@@ -26,7 +26,7 @@ export default function NavBarMobile() {
         />
       </Link>
 
-      <CartButton />
+      <CartWidget />
 
       <MobileSidebar
         isOpen={sidebarOpen}

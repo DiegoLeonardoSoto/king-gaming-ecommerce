@@ -1,12 +1,12 @@
 import { Fragment } from "react";
-import ItemCart from "./ItemCart";
+import CartItem from "./CartItem";
 
 export default function CartList({ items, quantityCart, totalPrice }) {
   return (
     <div className="flex flex-col">
       {items.map((item) => (
         <Fragment key={item.id}>
-          <ItemCart item={item} />
+          <CartItem item={item} />
           <hr className="my-2 text-surface w-full" />
         </Fragment>
       ))}

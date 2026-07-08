@@ -7,6 +7,7 @@ import {
   GoogleAuthProvider,
 } from "firebase/auth";
 import { auth } from "@/services/firebase";
+import { createUserProfile } from "@/services/createUserProfile";
 import { sileo } from "sileo";
 import { IconBrandGoogle } from "@tabler/icons-react";
 import { loginSchema } from "@/schemas/loginSchema";
@@ -44,7 +45,13 @@ export default function Login() {
   const handleGoogleLogin = async () => {
     try {
       const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
+      const result = await signInWithPopup(auth, provider);
+      await createUserProfile(result.user.uid, {
+        firstName: result._tokenResponse?.firstName || "",
+        lastName: result._tokenResponse?.lastName || "",
+        email: result.user.email,
+      });
+
       sileo.success({
         title: "¡Bienvenido!",
         description: "Iniciaste sesión con Google.",

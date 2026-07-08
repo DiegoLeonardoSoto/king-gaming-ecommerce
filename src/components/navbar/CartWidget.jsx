@@ -1,7 +1,7 @@
 import { IconShoppingCart } from "@tabler/icons-react";
 import { useCartContext } from "@/contexts/cartContext";
 
-export default function CartButton() {
+export default function CartWidget() {
   const { openCart, quantityCart } = useCartContext();
 
   return (

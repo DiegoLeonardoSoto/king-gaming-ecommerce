@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import ImageLoader from "@/components/ui/ImageLoader";
 
-export default function ProductCarousel({ images, name }) {
+export default function ItemCarousel({ images, name }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [loadedImages, setLoadedImages] = useState({});
   const [loadedThumbs, setLoadedThumbs] = useState({});

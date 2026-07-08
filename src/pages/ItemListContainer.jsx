@@ -1,5 +1,5 @@
-import ProductCard from "@/components/product/ProductCard";
-import ProductCardSkeleton from "@/components/product/ProductCardSkeleton";
+import ItemList from "@/components/item/ItemList";
+import ItemSkeleton from "@/components/item/ItemSkeleton";
 import { useFetchProducts } from "@/hooks/useFetchProducts";
 import ContentContainer from "@/layout/ContentContainer";
 import ProductFilters from "@/components/products/ProductFilters";
@@ -8,7 +8,7 @@ import { useFilters } from "@/hooks/useFilters";
 import { useBrandsFacet } from "@/hooks/useBrandsFacet";
 import { useColorsFacet } from "@/hooks/useColorsFacet";
 
-export default function Products() {
+export default function ItemListContainer() {
   const filters = useFilters();
 
   const {
@@ -43,7 +43,7 @@ export default function Products() {
         <section className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {loading &&
             Array.from({ length: 8 }).map((_, i) => (
-              <ProductCardSkeleton key={i} />
+              <ItemSkeleton key={i} />
             ))}
 
           {error && (
@@ -52,12 +52,7 @@ export default function Products() {
             </p>
           )}
 
-          {!loading &&
-            !error &&
-            products &&
-            filteredProducts?.map((product) => (
-              <ProductCard key={product.id} {...product} />
-            ))}
+          {!loading && !error && <ItemList products={filteredProducts} />}
 
           {!loading && !error && filteredProducts?.length === 0 && (
             <p className="text-text-secondary text-center col-span-full mt-10">

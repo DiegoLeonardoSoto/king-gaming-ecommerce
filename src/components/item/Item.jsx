@@ -4,7 +4,7 @@ import { IconShieldCheck, IconTruckDelivery } from "@tabler/icons-react";
 import { formatPrice } from "@/utilities/formatPrice";
 import ImageLoader from "@/components/ui/ImageLoader";
 
-export default function ProductCard({
+export default function Item({
   name,
   price,
   brand,

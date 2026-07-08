@@ -1,4 +1,4 @@
-export default function ProductCarouselSkeleton() {
+export default function ItemCarouselSkeleton() {
   return (
     <div className="flex gap-4">
       {/* Columna de thumbnails */}

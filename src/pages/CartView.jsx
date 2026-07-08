@@ -2,7 +2,7 @@ import { useCartContext } from "@/contexts/cartContext";
 import { formatPrice } from "@/utilities/formatPrice";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { IconTrash } from "@tabler/icons-react";
-import QuantityStepper from "@/components/product/QuantityStepper";
+import QuantityStepper from "@/components/ui/QuantityStepper";
 import ContentContainer from "@/layout/ContentContainer";
 
 export default function CartView() {

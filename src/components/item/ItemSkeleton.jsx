@@ -1,4 +1,4 @@
-export default function ProductCardSkeleton() {
+export default function ItemSkeleton() {
   return (
     <div className="flex flex-col gap-1 bg-surface p-2.5 rounded-md flex-1 relative">
       {/* Badges placeholder */}

@@ -1,6 +1,6 @@
 import CategoryRibbon from "@/components/CategoryRibbon";
-import FeaturedProductCard from "@/components/product/FeaturedProductCard";
-import FeaturedProductCardSkeleton from "@/components/product/FeaturedProductCardSkeleton";
+import FeaturedProductCard from "@/components/FeaturedProductCard";
+import FeaturedProductCardSkeleton from "@/components/FeaturedProductCardSkeleton";
 import ContentContainer from "@/layout/ContentContainer";
 import { IconRocket } from "@tabler/icons-react";
 import { IconShieldCheck } from "@tabler/icons-react";
