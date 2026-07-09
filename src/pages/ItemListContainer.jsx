@@ -7,6 +7,10 @@ import ProductFacets from "@/components/products/ProductFacets";
 import { useFilters } from "@/hooks/useFilters";
 import { useBrandsFacet } from "@/hooks/useBrandsFacet";
 import { useColorsFacet } from "@/hooks/useColorsFacet";
+import { usePagination } from "@/hooks/usePagination";
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+
+const ITEMS_PER_PAGE = 8;
 
 export default function ItemListContainer() {
   const filters = useFilters();
@@ -19,6 +23,12 @@ export default function ItemListContainer() {
     useBrandsFacet(products);
 
   const { colors } = useColorsFacet(filteredProducts);
+  const { currentItems, currentPage, pages, nextPage, prevPage } =
+    usePagination(filteredProducts, ITEMS_PER_PAGE);
+
+  const emptySlots = ITEMS_PER_PAGE - currentItems.length;
+  const isFirstPage = currentPage === 1;
+  const isLastPage = currentPage === pages.length;
 
   return (
     <ContentContainer>
@@ -31,7 +41,7 @@ export default function ItemListContainer() {
 
       <ProductFilters {...filters} />
 
-      <div className="flex gap-6">
+      <div className="flex gap-6 w-full">
         <ProductFacets
           brands={brands}
           isBrandChecked={isBrandChecked}
@@ -39,27 +49,91 @@ export default function ItemListContainer() {
           colors={colors}
         />
 
-        {/* ── Grid de productos ── */}
-        <section className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {loading &&
-            Array.from({ length: 8 }).map((_, i) => (
-              <ItemSkeleton key={i} />
-            ))}
+        <div className="flex-1 flex flex-col gap-6">
+          {/* ── Grid de productos ── */}
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {loading &&
+              Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
+                <ItemSkeleton key={i} />
+              ))}
 
-          {error && (
-            <p className="text-danger text-center col-span-full mt-10">
-              {error}
-            </p>
+            {error && (
+              <p className="text-danger text-center col-span-full mt-10">
+                {error}
+              </p>
+            )}
+
+            {!loading && !error && (
+              <ItemList products={currentItems} />
+            )}
+
+            {/* Placeholders que replican la estructura de la card para mantener altura de grilla */}
+            {!loading && !error && emptySlots > 0 && filteredProducts?.length > 0 &&
+              Array.from({ length: emptySlots }).map((_, i) => (
+                <div
+                  key={`empty-slot-${i}`}
+                  className="flex flex-col gap-1 p-2.5 rounded-md invisible"
+                  aria-hidden="true"
+                >
+                  <div className="aspect-square w-full" />
+                  <div className="border-t border-transparent pt-2">
+                    <span className="text-xs">&nbsp;</span>
+                    <p className="text-sm font-semibold">&nbsp;</p>
+                  </div>
+                  <h3 className="font-heading text-base font-bold">&nbsp;</h3>
+                  <div className="px-2 py-1 rounded text-center">&nbsp;</div>
+                </div>
+              ))}
+
+            {!loading && !error && filteredProducts?.length === 0 && (
+              <p className="text-text-secondary text-center col-span-full mt-10">
+                No hay productos disponibles.
+              </p>
+            )}
+          </section>
+
+          {/* ── Paginación ── */}
+          {!loading && !error && pages.length > 1 && (
+            <nav
+              className="flex justify-center items-center gap-2"
+              aria-label="Paginación de productos"
+            >
+              <button
+                onClick={prevPage}
+                disabled={isFirstPage}
+                className="p-2 rounded-md bg-surface text-background hover:bg-brand hover:text-white transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-surface disabled:hover:text-background"
+                aria-label="Página anterior"
+              >
+                <IconChevronLeft stroke={2} size={20} />
+              </button>
+
+              {pages.map(({ number, onClick }) => (
+                <button
+                  key={number}
+                  onClick={onClick}
+                  className={`min-w-9 h-9 px-2 rounded-md text-sm font-medium transition-colors duration-200 ${
+                    number === currentPage
+                      ? "bg-brand text-white shadow-sm"
+                      : "bg-surface text-background hover:bg-brand/20"
+                  }`}
+                  aria-label={`Ir a página ${number}`}
+                  aria-current={number === currentPage ? "page" : undefined}
+                >
+                  {number}
+                </button>
+              ))}
+
+              <button
+                onClick={nextPage}
+                disabled={isLastPage}
+                className="p-2 rounded-md bg-surface text-background hover:bg-brand hover:text-white transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-surface disabled:hover:text-background"
+                aria-label="Página siguiente"
+              >
+                <IconChevronRight stroke={2} size={20} />
+              </button>
+            </nav>
           )}
-
-          {!loading && !error && <ItemList products={filteredProducts} />}
-
-          {!loading && !error && filteredProducts?.length === 0 && (
-            <p className="text-text-secondary text-center col-span-full mt-10">
-              No hay productos disponibles.
-            </p>
-          )}
-        </section>
+        </div>
       </div>
     </ContentContainer>
   );

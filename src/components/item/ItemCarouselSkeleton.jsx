@@ -1,22 +1,24 @@
 export default function ItemCarouselSkeleton() {
   return (
-    <div className="flex gap-4">
+    <div className="flex gap-4 relative">
       {/* Columna de thumbnails */}
-      <div className="w-20 shrink-0 overflow-hidden h-96 flex flex-col gap-4">
-        {Array.from({ length: 4 }).map((_, i) => (
+      <div className="w-[10%] h-full shrink-0 flex flex-col gap-4 overflow-hidden">
+        {Array.from({ length: 5 }).map((_, i) => (
           <div
             key={i}
             className={`border-2 p-1 shrink-0 ${
               i === 0 ? "border-background" : "border-text-secondary"
             }`}
           >
-            <div className="shimmer aspect-square w-full" />
+            <div className="shimmer aspect-square w-15.5" />
           </div>
         ))}
       </div>
 
       {/* Imagen principal */}
-      <div className="shimmer flex-1 h-96 rounded-md" />
+      <div className=" w-[90%] overflow-hidden rounded-md">
+        <div className="shimmer rounded-md w-162.5 aspect-square" />
+      </div>
     </div>
   );
 }

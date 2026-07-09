@@ -5,6 +5,7 @@ const dictionaryPath = {
   profile: "Perfil",
   about: "Sobre nosotros",
   cart: "Carrito",
+  checkout: "Checkout",
 };
 
 export function useBreadcrum() {
@@ -20,15 +21,25 @@ export function useBreadcrum() {
   for (let i = 0; i < breadcrumbs.length; i++) {
     if (i < breadcrumbs.length - 1) {
       linkBreadcrumbs += `/${breadcrumbs[i]}`;
-      links.push({
-        label: dictionaryPath[breadcrumbs[i]],
-        path: linkBreadcrumbs,
-      });
+      const label = dictionaryPath[breadcrumbs[i]];
+      if (label) {
+        links.push({
+          label,
+          path: linkBreadcrumbs,
+        });
+      }
     } else {
-      links.push({
-        label: dictionaryPath[breadcrumbs[i]] || breadcrumbs[i],
-        path: null,
-      });
+      let label = dictionaryPath[breadcrumbs[i]] || breadcrumbs[i];
+
+      // Reemplazar IDs de Firebase en la confirmación por texto legible
+      if (
+        breadcrumbs[i - 1] === "checkout" &&
+        !dictionaryPath[breadcrumbs[i]]
+      ) {
+        label = "Confirmación";
+      }
+
+      links.push({ label, path: null });
     }
   }
 

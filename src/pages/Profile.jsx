@@ -7,7 +7,7 @@ import PurchaseHistory from "@/components/profile/PurchaseHistory";
 import ButtonLink from "@/components/ui/ButtonLink";
 
 export default function Profile() {
-  const { user, isLoggedIn } = useUserContext();
+  const { isLoggedIn } = useUserContext();
   const [activeTab, setActiveTab] = useState("personal");
 
   if (!isLoggedIn) {

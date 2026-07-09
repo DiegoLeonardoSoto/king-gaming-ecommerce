@@ -2,19 +2,43 @@ import CategoryRibbon from "@/components/CategoryRibbon";
 import FeaturedProductCard from "@/components/FeaturedProductCard";
 import FeaturedProductCardSkeleton from "@/components/FeaturedProductCardSkeleton";
 import ContentContainer from "@/layout/ContentContainer";
-import { IconRocket } from "@tabler/icons-react";
-import { IconShieldCheck } from "@tabler/icons-react";
-import { IconArrowNarrowRight } from "@tabler/icons-react";
-import { IconCoin } from "@tabler/icons-react";
-import { IconHeadset } from "@tabler/icons-react";
+import {
+  IconRocket,
+  IconShieldCheck,
+  IconArrowNarrowRight,
+  IconCoin,
+  IconHeadset,
+} from "@tabler/icons-react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
 import { useFetchProducts } from "@/hooks/useFetchProducts";
 
 export default function Home() {
   const {
     state: { products, loading, error },
   } = useFetchProducts({ limit: 3 });
+
+  const features = [
+    {
+      icon: IconRocket,
+      title: "Envíos rápidos y seguros",
+      desc: "Recibí tus productos en tiempo récord y con seguimiento en cada etapa del envío. Nos aseguramos de que tu compra llegue en perfectas condiciones, lista para disfrutar.",
+    },
+    {
+      icon: IconShieldCheck,
+      title: "Garantía y respaldo",
+      desc: "Todos nuestros productos cuentan con garantía oficial. Si surge algún inconveniente, nuestro equipo está disponible para ayudarte de manera rápida y sencilla.",
+    },
+    {
+      icon: IconCoin,
+      title: "Los mejores precios gamer",
+      desc: "Trabajamos directamente con distribuidores y marcas reconocidas para ofrecerte precios competitivos, promociones exclusivas y la mejor relación calidad-precio.",
+    },
+    {
+      icon: IconHeadset,
+      title: "Atención especializada",
+      desc: "Somos apasionados del gaming y la tecnología. Te asesoramos para que elijas el periférico, componente o setup ideal según tus necesidades y presupuesto.",
+    },
+  ];
 
   return (
     <div className="bg-background text-white">
@@ -134,58 +158,20 @@ export default function Home() {
               </p>
             </div>
 
-            <motion.div
-              className="flex gap-6"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              variants={{
-                hidden: {},
-                visible: { transition: { staggerChildren: 0.15 } },
-              }}
-            >
-              {[
-                {
-                  icon: IconRocket,
-                  title: "Envíos rápidos y seguros",
-                  desc: "Recibí tus productos en tiempo récord y con seguimiento en cada etapa del envío. Nos aseguramos de que tu compra llegue en perfectas condiciones, lista para disfrutar.",
-                },
-                {
-                  icon: IconShieldCheck,
-                  title: "Garantía y respaldo",
-                  desc: "Todos nuestros productos cuentan con garantía oficial. Si surge algún inconveniente, nuestro equipo está disponible para ayudarte de manera rápida y sencilla.",
-                },
-                {
-                  icon: IconCoin,
-                  title: "Los mejores precios gamer",
-                  desc: "Trabajamos directamente con distribuidores y marcas reconocidas para ofrecerte precios competitivos, promociones exclusivas y la mejor relación calidad-precio.",
-                },
-                {
-                  icon: IconHeadset,
-                  title: "Atención especializada",
-                  desc: "Somos apasionados del gaming y la tecnología. Te asesoramos para que elijas el periférico, componente o setup ideal según tus necesidades y presupuesto.",
-                },
-              ].map(({ icon: Icon, title, desc }) => (
-                <motion.div
+            <div className="flex gap-6">
+              {features.map(({ icon: Icon, title, desc }) => (
+                <div
                   key={title}
                   className="flex flex-col gap-5 bg-surface rounded-md p-5"
-                  variants={{
-                    hidden: { opacity: 0, y: 24 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: 0.5, ease: "easeOut" },
-                    },
-                  }}
                 >
                   <div className="bg-brand/30 p-4 rounded-xl w-16 h-16 grid place-items-center">
                     <Icon className="text-brand w-8 h-8" />
                   </div>
                   <h4 className="text-xl font-bold">{title}</h4>
                   <p className="text-background/60">{desc}</p>
-                </motion.div>
+                </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </ContentContainer>
       </section>

@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import {
   IconShieldCheck,
   IconTruckDelivery,
@@ -45,7 +44,8 @@ export default function About() {
             hobby para convertirse en la forma en que millones de personas se
             conectaron con el mundo. Empezamos con una tienda chica y un sueño
             grande: traer los mejores periféricos gaming a precios justos, con
-            envío rápido y atención que realmente entienda de qué estás hablando.
+            envío rápido y atención que realmente entienda de qué estás
+            hablando.
           </p>
           <p className="text-text-secondary text-lg leading-relaxed max-w-3xl font-body mt-4">
             Hoy somos un equipo de 15 personas — jugadores, builders,
@@ -86,8 +86,8 @@ export default function About() {
 
       {/* CTA */}
       <section className="w-full mb-20">
-        <div className="bg-background rounded-md p-8 md:p-12 text-center">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold uppercase text-white mb-4">
+        <div className="bg-surface rounded-md p-8 md:p-12 text-center">
+          <h2 className="font-heading text-2xl md:text-3xl font-bold uppercase text-background mb-4">
             ¿Listo para subir de nivel?
           </h2>
           <p className="text-text-secondary text-lg mb-8 font-body max-w-xl mx-auto">

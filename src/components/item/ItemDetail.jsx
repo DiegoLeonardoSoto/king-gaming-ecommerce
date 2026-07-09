@@ -1,4 +1,4 @@
-import { useState, Fragment, useEffect } from "react";
+import { useState, Fragment } from "react";
 import { formatPrice } from "@/utilities/formatPrice";
 import {
   IconShieldCheck,
@@ -36,14 +36,10 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
     stock,
   } = product;
 
-  useEffect(() => {
-    if (colors?.length > 0 && !selectedColor) {
-      setSelectedColor(colors[0]);
-    }
-  }, [colors, selectedColor]);
+  const activeColor = selectedColor ?? colors?.[0] ?? null;
 
   const handleAddToCart = () => {
-    addToCart(product, quantity, selectedColor);
+    addToCart(product, quantity, activeColor);
     sileo.success({
       title: "Agregado al carrito",
       description: (
@@ -128,7 +124,7 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
                             type="radio"
                             name="color"
                             value={name}
-                            checked={selectedColor?.name === name}
+                            checked={activeColor?.name === name}
                             onChange={() => setSelectedColor({ hex, name })}
                             className="sr-only peer"
                           />
@@ -156,7 +152,7 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
                   max={stock}
                   disabled={isOutOfStock}
                   product={product}
-                  selectedColor={selectedColor}
+                  selectedColor={activeColor}
                   onAddToCart={handleAddToCart}
                 />
               </div>

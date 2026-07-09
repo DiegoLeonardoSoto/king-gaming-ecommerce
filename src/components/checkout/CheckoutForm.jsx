@@ -69,6 +69,8 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
                 label="Código postal"
                 name="zip"
                 placeholder="1000"
+                inputMode="numeric"
+                maxLength={4}
                 register={register}
                 error={errors.zip}
               />
@@ -152,7 +154,7 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
                 placeholder="123"
                 type="password"
                 inputMode="numeric"
-                maxLength={4}
+                maxLength={3}
                 register={register}
                 error={errors.cvv}
               />

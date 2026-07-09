@@ -5,7 +5,7 @@ export default function CartList({ items, quantityCart, totalPrice }) {
   return (
     <div className="flex flex-col">
       {items.map((item) => (
-        <Fragment key={item.id}>
+        <Fragment key={item.cartKey}>
           <CartItem item={item} />
           <hr className="my-2 text-surface w-full" />
         </Fragment>

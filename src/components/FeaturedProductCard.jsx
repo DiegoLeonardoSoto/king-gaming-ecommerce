@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { IconShieldCheck, IconTruckDelivery } from "@tabler/icons-react";
+import { IconShieldCheck, IconTruckDelivery, IconStarFilled } from "@tabler/icons-react";
 import { formatPrice } from "@/utilities/formatPrice";
 import ImageLoader from "@/components/ui/ImageLoader";
 
@@ -31,6 +31,13 @@ export default function FeaturedProductCard({
             <IconShieldCheck className="text-brand" stroke={2} />
           </div>
         )}
+      </div>
+
+      <div className="absolute top-4 left-4">
+        <div className="flex items-center gap-1 bg-brand text-white px-2 py-1 rounded-md text-xs font-heading uppercase">
+          <IconStarFilled size={12} />
+          Novedad
+        </div>
       </div>
 
       <div className="relative mix-blend-multiply group">

@@ -3,9 +3,9 @@ import ItemCarouselSkeleton from "@/components/item/ItemCarouselSkeleton";
 
 export default function ItemDetailSkeleton() {
   return (
-    <div className="my-26 flex flex-col items-center">
+    <div className="flex flex-col items-center">
       {/* ── Hero section: carrusel + info ── */}
-      <section className="w-full">
+      <section>
         <ContentContainer>
           <div className="flex w-full gap-4">
             {/* Carrusel */}
@@ -14,15 +14,15 @@ export default function ItemDetailSkeleton() {
             </div>
 
             {/* Info del producto */}
-            <div className="flex-1 flex flex-col gap-4">
+            <div className="flex-1">
               {/* Brand */}
               <div className="shimmer h-4 w-24 rounded" />
 
               {/* Name */}
-              <div className="shimmer h-8 w-56 rounded" />
+              <div className="shimmer h-8 w-56 rounded mt-3.5" />
 
               {/* Price */}
-              <div className="shimmer h-12 w-40 rounded" />
+              <div className="shimmer h-12 w-80 rounded mt-3.5" />
 
               {/* Badges */}
               <div className="flex gap-4 mt-4">
@@ -41,11 +41,11 @@ export default function ItemDetailSkeleton() {
               </div>
 
               {/* Quantity + CTA */}
-              <div className="flex flex-col mt-6 gap-2">
-                <div className="shimmer h-4 w-20 rounded" />
+              <div className="flex flex-col mt-6">
+                <div className="shimmer h-4 w-20 rounded mb-2" />
                 <div className="flex gap-5">
                   <div className="shimmer h-12 w-36 rounded-sm flex-1" />
-                  <div className="shimmer h-12 flex-1 rounded-md" />
+                  <div className="shimmer h-12 w-86.5 rounded-md" />
                 </div>
               </div>
 
@@ -73,9 +73,9 @@ export default function ItemDetailSkeleton() {
       <hr className="my-8 w-full text-surface" />
 
       {/* ── Description section ── */}
-      <section className="w-full">
+      <section>
         <ContentContainer>
-          <div className="w-full">
+          <div className="w-7xl">
             {Array.from({ length: 2 }).map((_, i) => (
               <div className="pb-4" key={i}>
                 <div className="shimmer h-6 w-48 rounded mb-2" />

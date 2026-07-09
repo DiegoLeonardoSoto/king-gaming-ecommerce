@@ -1,13 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { useCartContext } from "@/contexts/cartContext";
 import { useUserContext } from "@/contexts/userContext";
-import { formatPrice } from "@/utilities/formatPrice";
-import { formatDate } from "@/utilities/formatDate";
 import { sileo } from "sileo";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import ContentContainer from "@/layout/ContentContainer";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { useOrders } from "@/hooks/useOrders";
+import CheckoutCartSummary from "@/components/checkout/CheckoutCartSummary";
+import CheckoutCartEmpty from "@/components/checkout/CheckoutCartEmpty";
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -18,15 +18,9 @@ export default function Checkout() {
 
   const handleSubmit = async (data) => {
     try {
-      const { docRef, orderData } = await createOrder({
-        cart,
-        totalPriceCart,
-        data,
-      });
+      const newOrder = await createOrder({ cart, totalPriceCart, data });
       clearFromCart();
-      navigate(`/checkout/${docRef.id}`, {
-        state: { ...orderData, createdAt: null },
-      });
+      navigate(`/checkout/${newOrder.id}`);
     } catch (e) {
       sileo.error({
         title: "Error",
@@ -43,12 +37,7 @@ export default function Checkout() {
         </h1>
 
         {isEmpty ? (
-          <div className="flex flex-col items-center justify-center gap-6 py-16">
-            <p className="text-text-secondary text-lg">
-              No tenés productos en el carrito.
-            </p>
-            <ButtonLink to="/products">Ver productos</ButtonLink>
-          </div>
+          <CheckoutCartEmpty />
         ) : (
           <div className="flex flex-col lg:flex-row gap-8">
             {!isLoggedIn ? (
@@ -67,79 +56,12 @@ export default function Checkout() {
               />
             )}
 
-            {/* Resumen del carrito */}
-            <div className="flex-1">
-              <div className="bg-white p-6 rounded-md border border-surface h-full top-28">
-                <h2 className="font-heading font-semibold uppercase text-lg text-background mb-4">
-                  Tu pedido
-                </h2>
-
-                <ul className="flex flex-col gap-3 mb-4">
-                  {cart.map((item) => (
-                    <li
-                      key={item.id}
-                      className="flex justify-between items-start"
-                    >
-                      <div className="flex gap-3 min-w-0">
-                        <div className="w-12 h-12 shrink-0">
-                          <img
-                            src={item.productImages[0]}
-                            alt={item.name}
-                            className="w-full h-full object-cover rounded-md"
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-background truncate">
-                            {item.name}
-                          </p>
-                          {item.selectedColor && (
-                            <p className="text-xs text-text-secondary">
-                              Color: {item.selectedColor.name}{" "}
-                              <span
-                                className="inline-block w-3 h-3 rounded-full border border-surface align-middle"
-                                style={{
-                                  backgroundColor: item.selectedColor.hex,
-                                }}
-                              />
-                            </p>
-                          )}
-                          <p className="text-xs text-text-secondary">
-                            Cantidad: {item.quantity}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="text-sm font-semibold text-background whitespace-nowrap ml-3">
-                        {formatPrice(item.price * item.quantity)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <hr className="text-surface mb-4" />
-
-                <div className="flex flex-col gap-2">
-                  <div className="flex justify-between text-text-secondary text-sm">
-                    <span>Unidades</span>
-                    <span>{quantityCart}</span>
-                  </div>
-                  <div className="flex justify-between text-xl font-heading font-bold text-background">
-                    <span>Total</span>
-                    <span>{totalPriceCart}</span>
-                  </div>
-                  <hr className="text-surface" />
-                  <div className="flex justify-between text-text-secondary text-sm">
-                    <span>Entrega estimada</span>
-                    <span>
-                      {formatDate(estimatedDelivery, {
-                        weekday: "long",
-                        day: "numeric",
-                        month: "long",
-                      })}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <CheckoutCartSummary
+              cart={cart}
+              quantityCart={quantityCart}
+              totalPriceCart={totalPriceCart}
+              estimatedDelivery={estimatedDelivery}
+            />
           </div>
         )}
       </section>

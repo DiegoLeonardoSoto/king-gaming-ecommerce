@@ -30,7 +30,7 @@ export default function CartItem({ item }) {
         <button
           className="p-2 hover:bg-surface hover:cursor-pointer"
           aria-label={`Eliminar ${item.name}`}
-          onClick={() => removeFromCart(item)}
+          onClick={() => removeFromCart(item.cartKey)}
         >
           <IconTrash stroke={2} />
         </button>

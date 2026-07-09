@@ -1,13 +1,50 @@
-import { useLocation, Navigate } from "react-router-dom";
-import { IconCircleCheck, IconTruckDelivery } from "@tabler/icons-react";
+import { useParams, Navigate } from "react-router-dom";
+import {
+  IconCircleCheck,
+  IconTruckDelivery,
+} from "@tabler/icons-react";
 import { formatPrice } from "@/utilities/formatPrice";
 import { formatDate } from "@/utilities/formatDate";
 import ContentContainer from "@/layout/ContentContainer";
 import ButtonLink from "@/components/ui/ButtonLink";
+import OrderItem from "@/components/OrderItem";
+import ConfirmationSkeleton from "@/components/ConfirmationSkeleton";
+import { useUserContext } from "@/contexts/userContext";
+import { useOrders } from "@/hooks/useOrders";
+import { useState, useEffect } from "react";
 
 export default function Confirmation() {
-  const location = useLocation();
-  const order = location.state;
+  const { orderId } = useParams();
+  const { user } = useUserContext();
+  const { fetchOrderById } = useOrders(user);
+  const [order, setOrder] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!orderId) return;
+
+    let cancelled = false;
+
+    (async () => {
+      const result = await fetchOrderById(orderId);
+      if (!cancelled) {
+        setOrder(result);
+        setLoading(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [orderId, fetchOrderById]);
+
+  if (!user) {
+    return <Navigate to="/" replace />;
+  }
+
+  if (loading) {
+    return <ConfirmationSkeleton />;
+  }
 
   if (!order) {
     return <Navigate to="/" replace />;
@@ -35,18 +72,14 @@ export default function Confirmation() {
             ¡Pedido confirmado!
           </h1>
           <p className="text-text-secondary font-body text-lg">
-            Tu orden fue creada con éxito. Recibirás una confirmación por email.
+            Tu orden fue creada con éxito.
           </p>
         </div>
 
         {/* Entrega */}
         <div className="bg-white border border-surface rounded-md p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
-            <IconTruckDelivery
-              size={24}
-              stroke={1.5}
-              className="text-brand"
-            />
+            <IconTruckDelivery size={24} stroke={1.5} className="text-brand" />
             <h2 className="font-heading font-semibold uppercase text-background">
               Entrega estimada
             </h2>
@@ -71,36 +104,7 @@ export default function Confirmation() {
 
           <ul className="divide-y divide-surface">
             {order.items?.map((item, i) => (
-              <li key={i} className="flex gap-4 p-4">
-                <div className="w-14 h-14 shrink-0 rounded-md overflow-hidden bg-surface">
-                  {item.image && (
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover"
-                    />
-                  )}
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <p className="font-heading font-semibold text-sm text-background truncate">
-                    {item.name}
-                  </p>
-                  {item.selectedColor?.name && (
-                    <p className="text-xs text-text-secondary mt-0.5">
-                      Color: {item.selectedColor.name}
-                    </p>
-                  )}
-                  <div className="flex justify-between items-end mt-1">
-                    <span className="text-sm text-text-secondary">
-                      Cantidad: {item.quantity}
-                    </span>
-                    <span className="text-sm font-semibold text-background">
-                      {formatPrice(item.price * item.quantity)}
-                    </span>
-                  </div>
-                </div>
-              </li>
+              <OrderItem key={i} item={item} />
             ))}
           </ul>
 
@@ -119,9 +123,7 @@ export default function Confirmation() {
 
         {/* Acciones */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <ButtonLink to="/profile">
-            Ver mis compras
-          </ButtonLink>
+          <ButtonLink to="/profile">Ver mis compras</ButtonLink>
           <ButtonLink to="/products" variant="secondary">
             Seguir comprando
           </ButtonLink>

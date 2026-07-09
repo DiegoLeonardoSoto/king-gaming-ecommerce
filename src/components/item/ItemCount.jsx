@@ -18,14 +18,12 @@ export default function ItemCount({
   const atMin = value <= min;
   const atMax = max != null && value >= max;
 
+  const cartKey = product && selectedColor
+    ? `${product.id}-${selectedColor.name}`
+    : null;
+
   // Check if product (by id + color) is already in cart
-  const isInCart =
-    product &&
-    cart.some(
-      (item) =>
-        item.id === product.id &&
-        item.selectedColor?.name === selectedColor?.name
-    );
+  const isInCart = cartKey && cart.some((item) => item.cartKey === cartKey);
 
   if (isInCart) {
     return (

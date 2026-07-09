@@ -4,6 +4,8 @@ import {
   query,
   orderBy,
   getDocs,
+  getDoc,
+  doc,
   addDoc,
   serverTimestamp,
 } from "firebase/firestore";
@@ -110,11 +112,28 @@ export function useOrders(user) {
         collection(db, "users", user.uid, "orders"),
         orderData,
       );
-      return { docRef, orderData };
+
+      return { id: docRef.id, ...orderData };
     } finally {
       setIsSubmitting(false);
     }
   }
 
-  return { ...state, estimatedDelivery, createOrder, isSubmitting };
+  async function fetchOrderById(orderId) {
+    if (!user?.uid || !orderId) return null;
+
+    const orderRef = doc(db, "users", user.uid, "orders", orderId);
+    const snap = await getDoc(orderRef);
+    if (!snap.exists()) return null;
+
+    return { id: snap.id, ...snap.data() };
+  }
+
+  return {
+    ...state,
+    estimatedDelivery,
+    createOrder,
+    fetchOrderById,
+    isSubmitting,
+  };
 }

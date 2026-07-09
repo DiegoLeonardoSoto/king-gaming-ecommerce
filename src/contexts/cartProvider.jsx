@@ -2,7 +2,7 @@ import { useReducer, useEffect } from "react";
 import { cartContext } from "./cartContext";
 import { formatPrice } from "@/utilities/formatPrice";
 
-const CART_KEY = "king-cart";
+const CART_KEY = "king-cart-v2";
 
 const getStoredCart = () => {
   try {
@@ -24,22 +24,20 @@ const initialCart = {
 const reducer = (state, action) => {
   switch (action.type) {
     case "TOGGLE_CART":
-      return {
-        ...state,
-        isOpen: action.payload,
-      };
+      return { ...state, isOpen: action.payload };
+
     case "ADD_TO_CART": {
-      if (state.items[action.payload.item.id]) {
+      const cartKey = `${action.payload.item.id}-${action.payload.selectedColor.name}`;
+
+      if (state.items[cartKey]) {
         return {
           ...state,
           items: {
             ...state.items,
-            [action.payload.item.id]: {
-              ...state.items[action.payload.item.id],
+            [cartKey]: {
+              ...state.items[cartKey],
               quantity:
-                state.items[action.payload.item.id].quantity +
-                action.payload.quantity,
-              selectedColor: action.payload.selectedColor,
+                state.items[cartKey].quantity + action.payload.quantity,
             },
           },
           quantity: state.quantity + action.payload.quantity,
@@ -52,8 +50,9 @@ const reducer = (state, action) => {
         ...state,
         items: {
           ...state.items,
-          [action.payload.item.id]: {
+          [cartKey]: {
             ...action.payload.item,
+            cartKey,
             quantity: action.payload.quantity,
             selectedColor: action.payload.selectedColor,
           },
@@ -63,8 +62,10 @@ const reducer = (state, action) => {
           state.total + action.payload.item.price * action.payload.quantity,
       };
     }
+
     case "REMOVE_FROM_CART": {
-      const { [action.payload.id]: deletedItem, ...newItems } = state.items;
+      const { [action.payload.cartKey]: deletedItem, ...newItems } =
+        state.items;
 
       return {
         ...state,
@@ -73,15 +74,16 @@ const reducer = (state, action) => {
         total: state.total - deletedItem.price * deletedItem.quantity,
       };
     }
+
     case "INCREASE_QUANTITY": {
-      const item = state.items[action.payload.id];
+      const item = state.items[action.payload.cartKey];
       if (!item) return state;
 
       return {
         ...state,
         items: {
           ...state.items,
-          [action.payload.id]: {
+          [action.payload.cartKey]: {
             ...item,
             quantity: item.quantity + 1,
           },
@@ -90,15 +92,16 @@ const reducer = (state, action) => {
         total: state.total + item.price,
       };
     }
+
     case "DECREASE_QUANTITY": {
-      const item = state.items[action.payload.id];
+      const item = state.items[action.payload.cartKey];
       if (!item || item.quantity <= 1) return state;
 
       return {
         ...state,
         items: {
           ...state.items,
-          [action.payload.id]: {
+          [action.payload.cartKey]: {
             ...item,
             quantity: item.quantity - 1,
           },
@@ -107,13 +110,10 @@ const reducer = (state, action) => {
         total: state.total - item.price,
       };
     }
+
     case "CLEAR_FROM_CART":
-      return {
-        ...state,
-        items: {},
-        quantity: 0,
-        total: 0,
-      };
+      return { ...state, items: {}, quantity: 0, total: 0 };
+
     default:
       return state;
   }
@@ -140,8 +140,8 @@ const CartProvider = ({ children }) => {
     });
   };
 
-  const removeFromCart = (item) => {
-    dispatch({ type: "REMOVE_FROM_CART", payload: item });
+  const removeFromCart = (cartKey) => {
+    dispatch({ type: "REMOVE_FROM_CART", payload: { cartKey } });
   };
 
   const openCart = () => {
@@ -156,12 +156,12 @@ const CartProvider = ({ children }) => {
     dispatch({ type: "CLEAR_FROM_CART" });
   };
 
-  const increaseQuantity = (id) => {
-    dispatch({ type: "INCREASE_QUANTITY", payload: { id } });
+  const increaseQuantity = (cartKey) => {
+    dispatch({ type: "INCREASE_QUANTITY", payload: { cartKey } });
   };
 
-  const decreaseQuantity = (id) => {
-    dispatch({ type: "DECREASE_QUANTITY", payload: { id } });
+  const decreaseQuantity = (cartKey) => {
+    dispatch({ type: "DECREASE_QUANTITY", payload: { cartKey } });
   };
 
   return (

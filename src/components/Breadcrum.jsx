@@ -10,8 +10,10 @@ export default function Breadcrum() {
   return (
     <ContentContainer>
       <ul className="flex gap-2 text-text-secondary">
-        {links.map(({ label, path }, index) =>
-          path ? (
+        {links.map(({ label, path }, index) => {
+          if (!label) return null;
+
+          return path ? (
             <li key={index} className="flex gap-2">
               <Link
                 className="hover:text-brand transition-all duration-200"
@@ -23,8 +25,8 @@ export default function Breadcrum() {
             </li>
           ) : (
             <li key={index}>{label}</li>
-          ),
-        )}
+          );
+        })}
       </ul>
     </ContentContainer>
   );

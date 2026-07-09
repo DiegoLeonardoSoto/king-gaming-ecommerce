@@ -10,7 +10,7 @@ export default function ItemDetailContainer() {
   const { addToCart } = useCartContext();
 
   const {
-    state: { product, loading, error },
+    state: { product, loading },
   } = useFetchProduct({ slug: slugProduct });
 
   if (loading) return <ItemDetailSkeleton />;
@@ -22,9 +22,7 @@ export default function ItemDetailContainer() {
         <p className="text-text-secondary text-xl">
           El producto que buscás no existe o fue eliminado.
         </p>
-        <ButtonLink to="/products">
-          Ver todos los productos
-        </ButtonLink>
+        <ButtonLink to="/products">Ver todos los productos</ButtonLink>
       </div>
     );
   }
