@@ -23,7 +23,7 @@ export default function FilterWidget({
 
   return (
     <>
-      {/* Botón toggle */}
+      {/* ── Botón toggle ── */}
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -38,7 +38,7 @@ export default function FilterWidget({
         )}
       </button>
 
-      {/* Overlay + Panel */}
+      {/* ── Overlay + Panel ── */}
       {open && (
         <>
           <div
@@ -61,7 +61,7 @@ export default function FilterWidget({
             </div>
 
             <div className="p-4 flex flex-col gap-4">
-              {/* Limpiar filtros */}
+              {/* ── Limpiar filtros ── */}
               {hasFilters && (
                 <button
                   type="button"
@@ -75,7 +75,7 @@ export default function FilterWidget({
                 </button>
               )}
 
-              {/* Dropdowns */}
+              {/* ── Dropdowns ── */}
               <Dropdown
                 filter={categoryFilter}
                 selected={selectedCategory}
@@ -95,7 +95,7 @@ export default function FilterWidget({
                 clearFilter={clearFilter}
               />
 
-              {/* Envío gratis */}
+              {/* ── Envío gratis ── */}
               <label className="flex items-center gap-2 cursor-pointer py-2">
                 <input
                   type="checkbox"
@@ -112,7 +112,7 @@ export default function FilterWidget({
                 <span className="text-sm text-background">Envíos gratis</span>
               </label>
 
-              {/* Compra protegida */}
+              {/* ── Compra protegida ── */}
               <label className="flex items-center gap-2 cursor-pointer py-2">
                 <input
                   type="checkbox"
@@ -131,7 +131,7 @@ export default function FilterWidget({
 
               <hr className="border-text-secondary/20" />
 
-              {/* Marcas */}
+              {/* ── Marcas ── */}
               <h3 className="font-heading uppercase text-sm text-background/60">
                 Marca
               </h3>
@@ -153,7 +153,7 @@ export default function FilterWidget({
 
               <hr className="border-text-secondary/20" />
 
-              {/* Colores */}
+              {/* ── Colores ── */}
               <h3 className="font-heading uppercase text-sm text-background/60">
                 Color
               </h3>

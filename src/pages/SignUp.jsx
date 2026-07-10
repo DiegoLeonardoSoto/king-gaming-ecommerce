@@ -87,7 +87,7 @@ export default function SignUp() {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        {/* Logo */}
+        {/* ── Logo ── */}
         <div className="flex justify-center mb-10">
           <Link to="/">
             <img
@@ -98,7 +98,7 @@ export default function SignUp() {
           </Link>
         </div>
 
-        {/* Form */}
+        {/* ── Form ── */}
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="bg-white rounded-lg p-8"
@@ -107,7 +107,7 @@ export default function SignUp() {
             CREAR CUENTA
           </h2>
 
-          {/* Nombre y Apellido */}
+          {/* ── Nombre y Apellido ── */}
           <div className="grid grid-cols-2 gap-4 mb-4">
             <FormField
               label="Nombre"
@@ -127,7 +127,7 @@ export default function SignUp() {
             />
           </div>
 
-          {/* Email */}
+          {/* ── Email ── */}
           <div className="mb-4">
             <FormField
               label="Email"
@@ -140,7 +140,7 @@ export default function SignUp() {
             />
           </div>
 
-          {/* Password y Confirmar */}
+          {/* ── Password y Confirmar ── */}
           <div className="grid grid-cols-2 gap-4 mb-4">
             <FormField
               label="Contraseña"
@@ -162,7 +162,7 @@ export default function SignUp() {
             />
           </div>
 
-          {/* Dirección */}
+          {/* ── Dirección ── */}
           <div className="mb-4">
             <FormField
               label="Dirección"
@@ -174,7 +174,7 @@ export default function SignUp() {
             />
           </div>
 
-          {/* Ciudad y Código Postal */}
+          {/* ── Ciudad y Código Postal ── */}
           <div className="grid grid-cols-2 gap-4 mb-6">
             <FormField
               label="Ciudad"
@@ -194,12 +194,12 @@ export default function SignUp() {
             />
           </div>
 
-          {/* Submit */}
+          {/* ── Submit ── */}
           <Button type="submit" disabled={isSubmitting} fullWidth>
             {isSubmitting ? "Creando cuenta..." : "CREAR CUENTA"}
           </Button>
 
-          {/* Divider */}
+          {/* ── Divider ── */}
           <div className="flex items-center gap-4 my-6">
             <hr className="flex-1 border-text-secondary/20" />
             <span className="text-xs text-text-secondary font-body uppercase">
@@ -208,7 +208,7 @@ export default function SignUp() {
             <hr className="flex-1 border-text-secondary/20" />
           </div>
 
-          {/* Google */}
+          {/* ── Google ── */}
           <Button
             type="button"
             variant="secondary"
@@ -219,7 +219,7 @@ export default function SignUp() {
             Registrarse con Google
           </Button>
 
-          {/* Login link */}
+          {/* ── Login link ── */}
           <p className="text-center text-sm text-text-secondary font-body mt-6">
             ¿Ya tenés cuenta?{" "}
             <Link

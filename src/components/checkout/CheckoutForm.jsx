@@ -44,7 +44,7 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex-1">
       <div className="bg-white p-6 rounded-md border border-surface">
-        {/* Envío */}
+        {/* ── Envío ── */}
         <fieldset className="mb-6">
           <legend className="font-heading font-semibold uppercase text-background mb-4">
             Dirección de envío
@@ -78,7 +78,7 @@ export default function CheckoutForm({ onSubmit, isProcessing = false }) {
           </div>
         </fieldset>
 
-        {/* Pago */}
+        {/* ── Pago ── */}
         <fieldset className="mb-6">
           <legend className="font-heading font-semibold uppercase text-background mb-4">
             Datos de pago

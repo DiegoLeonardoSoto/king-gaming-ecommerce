@@ -61,7 +61,7 @@ export default function Confirmation() {
   return (
     <ContentContainer>
       <section className="w-full max-w-2xl mx-auto">
-        {/* Header */}
+        {/* ── Header ── */}
         <div className="flex flex-col items-center text-center mb-10">
           <IconCircleCheck
             size={80}
@@ -76,7 +76,7 @@ export default function Confirmation() {
           </p>
         </div>
 
-        {/* Entrega */}
+        {/* ── Entrega ── */}
         <div className="bg-white border border-surface rounded-md p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <IconTruckDelivery size={24} stroke={1.5} className="text-brand" />
@@ -94,7 +94,7 @@ export default function Confirmation() {
           </p>
         </div>
 
-        {/* Resumen */}
+        {/* ── Resumen ── */}
         <div className="bg-white border border-surface rounded-md overflow-hidden mb-8">
           <div className="p-6 border-b border-surface">
             <h2 className="font-heading font-semibold uppercase text-background">
@@ -121,7 +121,7 @@ export default function Confirmation() {
           </div>
         </div>
 
-        {/* Acciones */}
+        {/* ── Acciones ── */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <ButtonLink to="/profile">Ver mis compras</ButtonLink>
           <ButtonLink to="/products" variant="secondary">

@@ -33,7 +33,7 @@ const values = [
 export default function About() {
   return (
     <ContentContainer>
-      {/* Hero */}
+      {/* ── Hero ── */}
       <section className="w-full mb-20">
         <h1 className="font-heading text-3xl md:text-4xl font-bold uppercase text-background mb-6">
           Sobre King Gaming
@@ -55,7 +55,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Valores */}
+      {/* ── Valores ── */}
       <section className="w-full mb-20">
         <h2 className="font-heading text-2xl font-bold uppercase text-background mb-8">
           Lo que nos mueve
@@ -84,7 +84,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ── CTA ── */}
       <section className="w-full mb-20">
         <div className="bg-surface rounded-md p-8 md:p-12 text-center">
           <h2 className="font-heading text-2xl md:text-3xl font-bold uppercase text-background mb-4">

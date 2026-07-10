@@ -75,14 +75,14 @@ export default function PurchaseHistory() {
                   key={order.id}
                   className="border border-surface rounded-md overflow-hidden"
                 >
-                  {/* Items */}
+                  {/* ── Items ── */}
                   <ul className="divide-y divide-surface">
                     {order.items?.map((item, i) => (
                       <OrderItem key={i} item={item} />
                     ))}
                   </ul>
 
-                  {/* Footer */}
+                  {/* ── Footer ── */}
                   <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-surface/50 border-t border-surface">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
                       <span>{orderDate}</span>

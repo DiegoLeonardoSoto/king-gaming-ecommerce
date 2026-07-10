@@ -75,7 +75,7 @@ export default function Footer() {
       <ContentContainer>
         {/* ── Top Grid ── */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
-          {/* Brand */}
+          {/* ── Brand ── */}
           <div className="flex flex-col gap-5 lg:col-span-2">
             <Link to="/">
               <img
@@ -84,7 +84,7 @@ export default function Footer() {
                 alt="King Gaming"
               />
             </Link>
-            {/* Social Icons */}
+            {/* ── Social Icons ── */}
             <div className="flex items-center gap-3">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
@@ -104,7 +104,7 @@ export default function Footer() {
               Equipamiento gamer premium. Teclados, mouse, auriculares y
               accesorios para dominar cada partida y destacar en tu setup.
             </p>
-            {/* Contact info */}
+            {/* ── Contact info ── */}
             <div className="flex flex-col gap-2 text-text-secondary text-sm">
               <span className="flex items-center gap-2">
                 <IconMail size={16} className="text-brand shrink-0" />
@@ -121,7 +121,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navegación */}
+          {/* ── Navegación ── */}
           <FooterSection title="Navegación">
             <ul className="flex flex-col gap-2">
               {navLinks.map((link) => (
@@ -137,7 +137,7 @@ export default function Footer() {
             </ul>
           </FooterSection>
 
-          {/* Categorías */}
+          {/* ── Categorías ── */}
           <FooterSection title="Categorías">
             <ul className="flex flex-col gap-2">
               {categories.map((cat) => (
@@ -153,7 +153,7 @@ export default function Footer() {
             </ul>
           </FooterSection>
 
-          {/* Soporte */}
+          {/* ── Soporte ── */}
           <FooterSection title="Ayuda">
             <ul className="flex flex-col gap-2">
               {supportLinks.map((link) => (
@@ -174,7 +174,7 @@ export default function Footer() {
         <div className="flex flex-col w-full items-center md:justify-between">
           {/* ── Divider ── */}
           <hr className="border-text-secondary border-t w-full my-5" />
-          {/* Copyright */}
+          {/* ── Copyright ── */}
           <p className="text-text-secondary text-sm text-center md:text-right">
             &copy; {new Date().getFullYear()} King Gaming. Todos los derechos
             reservados.

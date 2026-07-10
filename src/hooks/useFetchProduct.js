@@ -25,7 +25,6 @@ const reducer = (state, action) => {
 export const useFetchProduct = ({ slug }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
-  console.log(slug);
   useEffect(() => {
     const fetchProducts = async () => {
       dispatch({ type: "LOADING" });

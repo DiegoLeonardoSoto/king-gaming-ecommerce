@@ -67,7 +67,6 @@ export const useFetchProducts = ({ filters, limit: productLimit } = {}) => {
         }));
         dispatch({ type: "SUCCESS", payload: products });
       } catch (e) {
-        console.log(e);
         dispatch({ type: "ERROR", payload: e.message });
       }
     };

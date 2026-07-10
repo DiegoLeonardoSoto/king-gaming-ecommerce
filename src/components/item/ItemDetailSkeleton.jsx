@@ -8,29 +8,29 @@ export default function ItemDetailSkeleton() {
       <section>
         <ContentContainer>
           <div className="flex w-full flex-col md:flex-row gap-4">
-            {/* Carrusel */}
+            {/* ── Carrusel ── */}
             <div className="flex-[1.5]">
               <ItemCarouselSkeleton />
             </div>
 
-            {/* Info del producto */}
+            {/* ── Info del producto ── */}
             <div className="flex-1">
-              {/* Brand */}
+              {/* ── Brand ── */}
               <div className="shimmer h-3 md:h-4 w-20 md:w-24 rounded" />
 
-              {/* Name */}
+              {/* ── Name ── */}
               <div className="shimmer h-6 md:h-8 w-44 md:w-56 rounded mt-3.5" />
 
-              {/* Price */}
+              {/* ── Price ── */}
               <div className="shimmer h-10 md:h-12 w-48 md:w-80 rounded mt-3.5" />
 
-              {/* Badges */}
+              {/* ── Badges ── */}
               <div className="flex gap-4 mt-4">
                 <div className="shimmer h-8 md:h-10 w-28 md:w-36 rounded-sm" />
                 <div className="shimmer h-8 md:h-10 w-32 md:w-40 rounded-sm" />
               </div>
 
-              {/* Color swatches */}
+              {/* ── Color swatches ── */}
               <div className="mt-6">
                 <div className="shimmer h-4 w-12 rounded mb-2" />
                 <div className="flex gap-4">
@@ -40,7 +40,7 @@ export default function ItemDetailSkeleton() {
                 </div>
               </div>
 
-              {/* Quantity + CTA */}
+              {/* ── Quantity + CTA ── */}
               <div className="flex flex-col mt-6">
                 <div className="shimmer h-4 w-20 rounded mb-2" />
                 <div className="flex flex-col md:flex-row gap-5">
@@ -51,7 +51,7 @@ export default function ItemDetailSkeleton() {
 
               <hr className="my-4 text-surface" />
 
-              {/* Accordion sections */}
+              {/* ── Accordion sections ── */}
               <div className="flex flex-col w-full border-2 border-background">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <div

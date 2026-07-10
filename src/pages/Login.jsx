@@ -68,7 +68,7 @@ export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center  px-4">
       <div className="w-full max-w-md">
-        {/* Logo */}
+        {/* ── Logo ── */}
         <div className="flex justify-center mb-10">
           <Link to="/">
             <img
@@ -79,7 +79,7 @@ export default function Login() {
           </Link>
         </div>
 
-        {/* Form */}
+        {/* ── Form ── */}
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="bg-white rounded-lg p-8"
@@ -88,7 +88,7 @@ export default function Login() {
             INICIAR SESION
           </h2>
 
-          {/* Email */}
+          {/* ── Email ── */}
           <div className="mb-4">
             <FormField
               label="Email"
@@ -101,7 +101,7 @@ export default function Login() {
             />
           </div>
 
-          {/* Password */}
+          {/* ── Password ── */}
           <div className="mb-6">
             <FormField
               label="Contraseña"
@@ -114,12 +114,12 @@ export default function Login() {
             />
           </div>
 
-          {/* Submit */}
+          {/* ── Submit ── */}
           <Button type="submit" disabled={isSubmitting} fullWidth className="mb-0">
             {isSubmitting ? "Iniciando sesión..." : "INICIAR SESION"}
           </Button>
 
-          {/* Divider */}
+          {/* ── Divider ── */}
           <div className="flex items-center gap-4 my-6">
             <hr className="flex-1 border-text-secondary/20" />
             <span className="text-xs text-text-secondary font-body uppercase">
@@ -128,7 +128,7 @@ export default function Login() {
             <hr className="flex-1 border-text-secondary/20" />
           </div>
 
-          {/* Google */}
+          {/* ── Google ── */}
           <Button
             type="button"
             variant="secondary"
@@ -139,7 +139,7 @@ export default function Login() {
             Iniciar con Google
           </Button>
 
-          {/* Register link */}
+          {/* ── Register link ── */}
           <p className="text-center text-sm text-text-secondary font-body mt-6">
             ¿No tenés cuenta?{" "}
             <Link

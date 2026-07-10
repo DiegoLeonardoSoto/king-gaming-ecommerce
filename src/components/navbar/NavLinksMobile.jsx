@@ -13,7 +13,7 @@ export default function NavLinksMobile({ onClose }) {
 
   return (
     <ul className="flex flex-col font-medium rounded-md">
-      {/* Productos — expandible */}
+      {/* ── Productos — expandible ── */}
       <li>
         <button
           type="button"
