@@ -1,3 +1,4 @@
+import { useCounter } from "@/hooks/useCounter";
 import { IconMinus, IconPlus } from "@tabler/icons-react";
 
 export default function QuantityStepper({
@@ -7,14 +8,19 @@ export default function QuantityStepper({
   min = 1,
   disabled = false,
 }) {
-  const atMin = value <= min;
-  const atMax = max != null && value >= max;
+  const { atMin, atMax, decrement, increment, displayValue } = useCounter({
+    value,
+    onChange,
+    max,
+    min,
+    disabled,
+  });
 
   return (
     <div className="inline-flex items-center gap-1">
       <button
         type="button"
-        onClick={() => onChange(value - 1)}
+        onClick={decrement}
         disabled={disabled || atMin}
         className="w-6 h-6 rounded-full grid place-items-center bg-surface text-text-secondary hover:bg-background hover:text-white hover:cursor-pointer transition-colors disabled:bg-transparent disabled:cursor-not-allowed"
         aria-label="Reducir cantidad"
@@ -23,12 +29,12 @@ export default function QuantityStepper({
       </button>
 
       <span className="font-heading text-sm text-text-secondary w-5 text-center tabular-nums">
-        {disabled ? 0 : value}
+        {displayValue}
       </span>
 
       <button
         type="button"
-        onClick={() => onChange(value + 1)}
+        onClick={increment}
         disabled={disabled || atMax}
         className="w-6 h-6 rounded-full grid place-items-center bg-surface text-text-secondary hover:bg-background hover:text-white hover:cursor-pointer transition-colors disabled:bg-transparent disabled:cursor-not-allowed"
         aria-label="Aumentar cantidad"
