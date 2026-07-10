@@ -18,7 +18,7 @@ export default function NavLinksMobile({ onClose }) {
         <button
           type="button"
           onClick={() => setProductsOpen((prev) => !prev)}
-          className={`${productsOpen ? 'bg-background text-white' : 'bg-white text-text-secondary'  }  flex justify-between items-center p-4 w-full cursor-pointer hover:text-brand transition-colors duration-200`}
+          className={`${productsOpen ? 'bg-background text-white' : 'bg-white text-text-secondary'  }  flex justify-between items-center p-4 w-full cursor-pointer  transition-colors duration-200`}
         >
           <span>PRODUCTOS</span>
           {productsOpen ? (
@@ -39,7 +39,7 @@ export default function NavLinksMobile({ onClose }) {
                 <Link
                   to="/products"
                   onClick={handleLinkClick}
-                  className="uppercase block px-4 py-4 text-sm text-background hover:bg-brand hover:text-white rounded-md transition-colors font-body"
+                  className="uppercase block px-4 py-4 text-sm text-background rounded-md transition-colors font-body"
                 >
                   Ver todos
                 </Link>
@@ -50,7 +50,7 @@ export default function NavLinksMobile({ onClose }) {
                   <Link
                     to={`/products?category=${cat.id}`}
                     onClick={handleLinkClick}
-                    className="uppercase block px-4 py-4 text-sm text-background hover:bg-brand hover:text-white rounded-md transition-colors font-body"
+                    className="uppercase block px-4 py-4 text-sm text-background  rounded-md transition-colors font-body"
                   >
                     {cat.label}
                   </Link>

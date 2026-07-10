@@ -29,7 +29,7 @@ export default function UserMenuMobile({ onClose }) {
 
   if (!isLoggedIn) {
     return (
-      <div className="p-4 border-t border-text-secondary/20">
+      <div className="p-4 border-t border-background">
         <div className="flex items-center gap-2 mb-4 text-text-secondary">
           <IconUserOff size={18} stroke={2} />
           <span className="text-sm font-body">No iniciaste sesión</span>
@@ -57,7 +57,7 @@ export default function UserMenuMobile({ onClose }) {
   }
 
   return (
-    <div className="p-4 border-t border-text-secondary/20">
+    <div className="p-4 border-t border-background">
       <div className="flex items-center gap-2 mb-4 text-background">
         <IconUser size={18} stroke={2} />
         <span className="font-heading font-semibold text-sm">

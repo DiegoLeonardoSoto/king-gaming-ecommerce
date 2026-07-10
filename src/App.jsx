@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import { Toaster } from "sileo";
 import "sileo/styles.css";
+import ScrollToTop from "./components/ScrollToTop";
 
 /* ── Pages (placeholder imports) ── */
 import Home from "./pages/Home";
@@ -18,7 +19,8 @@ import PageLayout from "./layout/PageLayout";
 export default function App() {
   return (
     <>
-      <Toaster position="top-center" theme="system" />
+      <Toaster position="bottom-right" theme="system" />
+      <ScrollToTop />
       <Routes>
       <Route element={<PageLayout />}>
         <Route path="/" element={<Home />} />
