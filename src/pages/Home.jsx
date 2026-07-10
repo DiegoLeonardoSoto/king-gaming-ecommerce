@@ -11,6 +11,7 @@ import {
 } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import { useFetchProducts } from "@/hooks/useFetchProducts";
+import CategoryRibbonMobile from "@/components/CategoryRibbonMobile";
 
 export default function Home() {
   const {
@@ -57,21 +58,21 @@ export default function Home() {
         <div className="inset-0 absolute bg-linear-to-r from-background from-30% via-transparent via-70% to-transparent "></div>
 
         <ContentContainer>
-          <div className="flex flex-col gap-3 w-xl z-30">
-            <h1 className="font-heading text-8xl text-white font-bold">
+          <div className="flex flex-col gap-3 w-full md:w-xl z-30 text-center md:text-left">
+            <h1 className="font-heading text-5xl sm:text-6xl md:text-8xl text-white font-bold">
               Convertite{" "}
-              <span className="uppercase text-9xl">
+              <span className="uppercase text-6xl sm:text-7xl md:text-9xl">
                 {" "}
                 en <span className="text-brand">rey </span>{" "}
               </span>
             </h1>
-            <p className="font-body text-xl">
+            <p className="font-body text-base sm:text-lg md:text-xl">
               Descubrí teclados, mouse, auriculares y accesorios diseñados para
               dominar cada partida y destacar en tu setup.
             </p>
             <Link
               to="/products"
-              className="font-heading text-xl bg-brand text-white w-80 text-center p-4 mt-10 rounded-md flex justify-center items-center gap-6 hover:scale-105 transition-all duration-200"
+              className="font-heading text-base md:text-xl bg-brand text-white w-64 md:w-80 text-center p-4 mt-10 rounded-md flex justify-center items-center gap-6 hover:scale-105 transition-all duration-200 mx-auto md:mx-0"
             >
               VER CATALOGO
               <IconArrowNarrowRight stroke={2} />
@@ -119,7 +120,7 @@ export default function Home() {
 
             <Link
               to="/products"
-              className="font-heading uppercase text-xl bg-background text-white mx-auto w-96 text-center p-4 mt-20 rounded-md flex justify-center items-center gap-6 hover:bg-brand transition-all duration-200"
+              className="font-heading uppercase bg-brand md:bg-background md:hover:bg-brand text-white mx-auto w-full md:w-80 text-center p-4 mt-20 rounded-md flex justify-center items-center gap-6 transition-all duration-200"
             >
               Ver todos los productos
               <IconArrowNarrowRight stroke={2} />
@@ -140,7 +141,8 @@ export default function Home() {
                 que necesitas
               </p>
             </div>
-            <CategoryRibbon />
+              <CategoryRibbon />
+              <CategoryRibbonMobile />
           </div>
         </ContentContainer>
       </section>
@@ -158,7 +160,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="flex gap-6">
+            <div className="flex flex-col md:flex-row gap-6">
               {features.map(({ icon: Icon, title, desc }) => (
                 <div
                   key={title}

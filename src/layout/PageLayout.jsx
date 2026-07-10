@@ -12,7 +12,7 @@ export default function PageLayout() {
       <CartProvider>
         <NavBar />
         <CartContainer />
-        <main className="min-h-dvh pt-24">
+        <main className="min-h-dvh pt-16 md:pt-24">
           <Breadcrum />
           <Outlet />
         </main>

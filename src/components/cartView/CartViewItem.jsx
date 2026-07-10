@@ -17,25 +17,26 @@ export default function CartViewItem({
   return (
     <li
       key={cartKey}
-      className="flex gap-4 bg-white p-4 rounded-md border border-surface"
+      className="flex flex-col md:flex-row gap-4 bg-white p-4 justify-between rounded-md border border-surface"
     >
-      <div className="w-20 h-20 shrink-0">
-        <img
-          src={productImages[0]}
-          alt={name}
-          className="w-full h-full object-cover rounded-md"
-        />
-      </div>
+      <div className="flex flex-row gap-4">
+        <div className=" w-30 h-30 md:w-20 md:h-20 shrink-0">
+          <img
+            src={productImages[0]}
+            alt={name}
+            className="w-full h-full object-cover rounded-md"
+          />
+        </div>
 
-      <div className="flex flex-col justify-between flex-1 min-w-0">
-        <div>
-          <p className="font-heading font-semibold text-background truncate">
-            {name}
-          </p>
-          {selectedColor && (
-            <p className="text-xs text-text-secondary">
-              Color: {selectedColor.name}{" "}
-              <span
+        <div className="flex flex-col justify-between flex-1 min-w-0">
+          <div>
+            <p className="font-heading font-semibold text-background truncate">
+              {name}
+            </p>
+            {selectedColor && (
+              <p className="text-xs text-text-secondary">
+                Color: {selectedColor.name}{" "}
+                <span
                 className="inline-block w-3 h-3 rounded-full border border-surface align-middle"
                 style={{
                   backgroundColor: selectedColor.hex,
@@ -56,6 +57,7 @@ export default function CartViewItem({
           max={stock}
           min={1}
         />
+      </div>
       </div>
 
       <div className="flex items-center gap-3">

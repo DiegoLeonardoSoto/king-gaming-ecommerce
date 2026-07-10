@@ -22,7 +22,7 @@ export default function Cart() {
       initial={{ opacity: 0, x: "100%" }}
       animate={isOpen ? { opacity: 1, x: 0 } : { opacity: 0, x: "100%" }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className="bg-white z-60 absolute top-0 right-0 w-96 h-dvh flex flex-col p-7"
+      className="bg-white z-60 absolute top-0 right-0 w-full md:w-96 h-dvh flex flex-col p-7"
 
       onClick={(e) => {
         e.stopPropagation();

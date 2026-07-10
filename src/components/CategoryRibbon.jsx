@@ -39,7 +39,7 @@ export default function CategoryRibbon() {
   const [hovered, setHovered] = useState(0);
 
   return (
-    <div className="flex w-full h-120 gap-3">
+    <div className="hidden md:flex flex-col md:flex-row w-full h-120 gap-3">
       {categories.map((cat, i) => {
         const isHovered = hovered === i;
 

@@ -4,13 +4,16 @@ import { useFetchProducts } from "@/hooks/useFetchProducts";
 import ContentContainer from "@/layout/ContentContainer";
 import ProductFilters from "@/components/products/ProductFilters";
 import ProductFacets from "@/components/products/ProductFacets";
+import FilterWidget from "@/components/products/FilterWidget";
 import { useFilters } from "@/hooks/useFilters";
 import { useBrandsFacet } from "@/hooks/useBrandsFacet";
 import { useColorsFacet } from "@/hooks/useColorsFacet";
 import { usePagination } from "@/hooks/usePagination";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 
 const ITEMS_PER_PAGE = 8;
+const ITEMS_PER_PAGE_MOBILE = 4;
 
 export default function ItemListContainer() {
   const filters = useFilters();
@@ -23,10 +26,12 @@ export default function ItemListContainer() {
     useBrandsFacet(products);
 
   const { colors } = useColorsFacet(filteredProducts);
+  const isMobile = useMediaQuery("(max-width: 767px)");
+  const itemsPerPage = isMobile ? ITEMS_PER_PAGE_MOBILE : ITEMS_PER_PAGE;
   const { currentItems, currentPage, pages, nextPage, prevPage } =
-    usePagination(filteredProducts, ITEMS_PER_PAGE);
+    usePagination(filteredProducts, itemsPerPage);
 
-  const emptySlots = ITEMS_PER_PAGE - currentItems.length;
+  const emptySlots = itemsPerPage - currentItems.length;
   const isFirstPage = currentPage === 1;
   const isLastPage = currentPage === pages.length;
 
@@ -39,7 +44,17 @@ export default function ItemListContainer() {
         </p>
       </div>
 
-      <ProductFilters {...filters} />
+      <FilterWidget
+        {...filters}
+        brands={brands}
+        isBrandChecked={isBrandChecked}
+        toggleBrand={toggleBrand}
+        colors={colors}
+      />
+
+      <div className="hidden md:block">
+        <ProductFilters {...filters} />
+      </div>
 
       <div className="flex gap-6 w-full">
         <ProductFacets
@@ -51,9 +66,9 @@ export default function ItemListContainer() {
 
         <div className="flex-1 flex flex-col gap-6">
           {/* ── Grid de productos ── */}
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {loading &&
-              Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
+              Array.from({ length: itemsPerPage }).map((_, i) => (
                 <ItemSkeleton key={i} />
               ))}
 

@@ -8,8 +8,9 @@ export default function Breadcrum() {
   if (!links) return null;
 
   return (
-    <ContentContainer>
-      <ul className="flex gap-2 text-text-secondary">
+    <div className="hidden md:block">
+      <ContentContainer>
+        <ul className="flex gap-2 text-text-secondary">
         {links.map(({ label, path }, index) => {
           if (!label) return null;
 
@@ -28,6 +29,7 @@ export default function Breadcrum() {
           );
         })}
       </ul>
-    </ContentContainer>
+      </ContentContainer>
+    </div>
   );
 }

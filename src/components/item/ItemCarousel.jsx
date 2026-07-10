@@ -26,15 +26,16 @@ export default function ItemCarousel({ images, name }) {
   };
 
   return (
-    <div className="flex gap-4 relative">
+    <div className="flex flex-col md:flex-row gap-4 md:relative">
       {/* ── Tira de thumbnails ── */}
-      <div className="absolute top-0 left-0 w-[10%] h-full shrink-0 overflow-y-auto flex flex-col gap-4 scrollbar-none [&::-webkit-scrollbar]:hidden">
+      <div className="w-full justify-between md:justify-start md:absolute md:top-0 md:left-0 md:w-[10%] md:h-full shrink-0 overflow-x-auto md:overflow-y-auto flex flex-row md:flex-col gap-2 md:gap-4 scrollbar-none [&::-webkit-scrollbar]:hidden order-2 md:order-1">
         {images.map((image, index) => (
           <div
             key={index}
             ref={(el) => (thumbnailRefs.current[index] = el)}
             onMouseEnter={() => handleThumbnailEnter(index)}
-            className={`relative border-2 p-1 shrink-0 cursor-pointer transition-all duration-200 ${
+            onClick={() => handleThumbnailEnter(index)}
+            className={`relative border-2 p-1 shrink-0 cursor-pointer transition-all duration-200 w-12 md:w-auto ${
               index === activeIndex
                 ? "border-background opacity-100"
                 : "border-text-secondary opacity-50 hover:opacity-80"
@@ -45,16 +46,17 @@ export default function ItemCarousel({ images, name }) {
               src={image}
               alt={`${name} — vista ${index + 1}`}
               onLoad={() => handleThumbLoad(index)}
-              className={`w-full aspect-square object-cover ${!loadedThumbs[index] ? "opacity-0" : ""}`}
+              className={`w-12 md:w-full aspect-square object-cover ${!loadedThumbs[index] ? "opacity-0" : ""}`}
             />
           </div>
         ))}
       </div>
 
-      <div className="w-[10%] shrink-0 pointer-events-none"></div>
+      {/* Espaciador — solo desktop */}
+      <div className="hidden md:block w-[10%] shrink-0 pointer-events-none"></div>
 
-      {/* ── Imagen principal con fade ── */}
-      <div className="relative w-[90%] overflow-hidden rounded-md">
+      {/* ── Imagen principal ── */}
+      <div className="relative w-full md:w-[90%] overflow-hidden rounded-md order-1 md:order-2">
         {/* Imagen invisible en flujo: dicta la altura del contenedor */}
         <img
           src={images[0]}
