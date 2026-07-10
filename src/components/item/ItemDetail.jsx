@@ -1,4 +1,5 @@
 import { useState, Fragment } from "react";
+import { Link } from "react-router-dom";
 import { formatPrice } from "@/utilities/formatPrice";
 import {
   IconShieldCheck,
@@ -8,11 +9,15 @@ import {
   IconPackage,
   IconFileText,
   IconSettings,
+  IconShoppingCartUp,
+  IconCheck,
 } from "@tabler/icons-react";
 import { sileo } from "sileo";
 import ItemCarousel from "@/components/item/ItemCarousel";
 import ItemCount from "@/components/item/ItemCount";
 import ContentContainer from "@/layout/ContentContainer";
+import Button from "@/components/ui/Button";
+import { useCartContext } from "@/contexts/cartContext";
 
 export default function ItemDetail({ product, isOutOfStock, addToCart }) {
   const [quantity, setQuantity] = useState(1);
@@ -20,6 +25,7 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [specsOpen, setSpecsOpen] = useState(false);
   const [selectedColor, setSelectedColor] = useState(null);
+  const { cart } = useCartContext();
 
   const {
     price,
@@ -37,6 +43,11 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
   } = product;
 
   const activeColor = selectedColor ?? colors?.[0] ?? null;
+
+  const cartKey =
+    product && activeColor ? `${product.id}-${activeColor.name}` : null;
+  const isInCart =
+    cartKey && cart.some((item) => item.cartKey === cartKey);
 
   const handleAddToCart = () => {
     addToCart(product, quantity, activeColor);
@@ -62,17 +73,17 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
     <div className="flex flex-col items-center">
       <section>
         <ContentContainer>
-          <div className="flex w-full gap-4">
+          <div className="flex w-full flex-col md:flex-row gap-4">
             <div className="flex-[1.5]">
               <ItemCarousel images={productImages} name={name} />
             </div>
             <div className="flex-1">
-              <p className="uppercase text-text-secondary">{brand}</p>
-              <h1 className="uppercase font-bold text-2xl font-heading text-background">
+              <p className="uppercase text-text-secondary text-sm md:text-base">{brand}</p>
+              <h1 className="uppercase font-bold text-xl md:text-2xl font-heading text-background">
                 {name}
               </h1>
               <p
-                className={`font-bold  text-6xl font-heading ${isOutOfStock ? "text-text-secondary line-through decoration-[4px]" : "text-brand no-underline"}`}
+                className={`font-bold text-4xl md:text-6xl font-heading ${isOutOfStock ? "text-text-secondary line-through decoration-[4px]" : "text-brand no-underline"}`}
               >
                 {formatPrice(price)}
               </p>
@@ -86,7 +97,7 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
                 {freeShipping && (
                   <div className="flex items-center gap-2 border-green-400 border-2 px-3 py-2 rounded-sm">
                     <IconTruckDelivery className="text-green-500" stroke={2} />
-                    <span className="text-green-500 font-medium text-sm uppercase">
+                    <span className="text-green-500 font-medium text-xs md:text-sm uppercase">
                       Envio Gratis
                     </span>
                   </div>
@@ -94,7 +105,7 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
                 {protectedPurchase && (
                   <div className="flex items-center gap-2 border-brand border-2 px-3 py-2 rounded-sm">
                     <IconShieldCheck className="text-brand" stroke={2} />
-                    <span className="text-brand font-medium text-sm uppercase">
+                    <span className="text-brand font-medium text-xs md:text-sm uppercase">
                       Compra protegida
                     </span>
                   </div>
@@ -146,15 +157,43 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
                   Cantidad:
                 </label>
 
-                <ItemCount
-                  value={quantity}
-                  onChange={setQuantity}
-                  max={stock}
-                  disabled={isOutOfStock}
-                  product={product}
-                  selectedColor={activeColor}
-                  onAddToCart={handleAddToCart}
-                />
+                {isInCart ? (
+                  <div className="flex flex-col md:flex-row items-center gap-5">
+                    <div className="flex items-center gap-2 text-green-600 font-heading uppercase font-bold">
+                      <IconCheck stroke={2} />
+                      <span>Agregado</span>
+                    </div>
+                    <Link
+                      to="/cart"
+                      className="bg-brand text-white px-6 py-3 rounded-md font-heading uppercase font-bold hover:bg-brand/90 transition-colors"
+                    >
+                      Ir al carrito
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="flex flex-col md:flex-row  gap-5">
+                    <ItemCount
+                      value={quantity}
+                      onChange={setQuantity}
+                      max={stock}
+                      disabled={isOutOfStock}
+                    />
+
+                    {isOutOfStock ? (
+                      <button
+                        disabled
+                        className="flex-3 flex w-full bg-danger text-white rounded-md justify-center items-center font-heading uppercase font-bold cursor-not-allowed"
+                      >
+                        Producto sin stock
+                      </button>
+                    ) : (
+                      <Button onClick={handleAddToCart} fullWidth>
+                        Añadir al carrito
+                        <IconShoppingCartUp stroke={2} />
+                      </Button>
+                    )}
+                  </div>
+                )}
               </div>
               <hr className="my-4 text-surface" />
 
