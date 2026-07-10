@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   collection,
   query,
@@ -10,25 +10,13 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { db } from "@/services/firebase";
+import { useFetchReducer } from "@/reducers/useFetchReducer";
 
 const initialState = {
   orders: [],
   loading: false,
   error: null,
 };
-
-function reducer(state, action) {
-  switch (action.type) {
-    case "LOADING":
-      return { ...state, loading: true, error: null };
-    case "SUCCESS":
-      return { orders: action.payload, loading: false, error: null };
-    case "ERROR":
-      return { ...state, loading: false, error: action.payload };
-    default:
-      return state;
-  }
-}
 
 function getEstimatedDelivery() {
   const d = new Date();
@@ -37,7 +25,7 @@ function getEstimatedDelivery() {
 }
 
 export function useOrders(user) {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useFetchReducer(initialState, "orders");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const estimatedDelivery = useMemo(() => getEstimatedDelivery(), []);
 
@@ -74,7 +62,7 @@ export function useOrders(user) {
     return () => {
       cancelled = true;
     };
-  }, [user?.uid]);
+  }, [user?.uid, dispatch]);
 
   async function createOrder({ cart, totalPriceCart, data }) {
     setIsSubmitting(true);

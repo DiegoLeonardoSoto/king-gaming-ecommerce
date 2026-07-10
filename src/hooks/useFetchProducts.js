@@ -1,3 +1,4 @@
+import { useFetchReducer } from "@/reducers/useFetchReducer";
 import { db } from "@/services/firebase";
 import {
   collection,
@@ -8,7 +9,6 @@ import {
   where,
 } from "firebase/firestore";
 import { useEffect } from "react";
-import { useReducer } from "react";
 
 const initialState = {
   products: [],
@@ -16,23 +16,15 @@ const initialState = {
   loading: false,
 };
 
-const reducer = (state, action) => {
-  switch (action.type) {
-    case "LOADING":
-      return { ...state, loading: true };
-    case "SUCCESS":
-      return { ...state, products: action.payload, loading: false };
-    case "ERROR":
-      return { ...state, error: action.payload, loading: false };
-    default:
-      return state;
-  }
-};
 
 export const useFetchProducts = ({ filters, limit: productLimit } = {}) => {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useFetchReducer(initialState, "products");
+
 
   useEffect(() => {
+
+    let cancelled = false;
+
     const constraints = [];
     if (productLimit) constraints.push(limit(productLimit));
 
@@ -65,14 +57,23 @@ export const useFetchProducts = ({ filters, limit: productLimit } = {}) => {
           id: doc.id,
           ...doc.data(),
         }));
-        dispatch({ type: "SUCCESS", payload: products });
+
+        if (!cancelled) {
+          dispatch({ type: "SUCCESS", payload: products });
+        }
       } catch (e) {
-        dispatch({ type: "ERROR", payload: e.message });
+        if (!cancelled) {
+          dispatch({ type: "ERROR", payload: e.message });
+        }
       }
     };
 
     fetchProducts();
-  }, [productLimit, filters]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [productLimit, filters, dispatch]);
 
   return { state, dispatch };
 };

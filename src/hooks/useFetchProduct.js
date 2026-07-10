@@ -1,7 +1,7 @@
+import { useFetchReducer } from "@/reducers/useFetchReducer";
 import { db } from "@/services/firebase";
 import { collection, getDocs, limit, query, where } from "firebase/firestore";
 import { useEffect } from "react";
-import { useReducer } from "react";
 
 const initialState = {
   product: null,
@@ -9,23 +9,15 @@ const initialState = {
   loading: false,
 };
 
-const reducer = (state, action) => {
-  switch (action.type) {
-    case "LOADING":
-      return { ...state, loading: true };
-    case "SUCCESS":
-      return { ...state, product: action.payload, loading: false };
-    case "ERROR":
-      return { ...state, error: action.payload, loading: false };
-    default:
-      return state;
-  }
-};
 
 export const useFetchProduct = ({ slug }) => {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useFetchReducer(initialState, "product");
+
 
   useEffect(() => {
+
+    let cancelled = false;
+
     const fetchProducts = async () => {
       dispatch({ type: "LOADING" });
       const q = query(
@@ -39,13 +31,21 @@ export const useFetchProduct = ({ slug }) => {
         const product = snapShot.docs[0]
           ? { id: snapShot.docs[0].id, ...snapShot.docs[0].data() }
           : null;
-        dispatch({ type: "SUCCESS", payload: product });
+        if (!cancelled) {
+          dispatch({ type: "SUCCESS", payload: product });
+        }
       } catch (e) {
-        dispatch({ type: "ERROR", payload: e.message });
+        if (!cancelled) {
+          dispatch({ type: "ERROR", payload: e.message });
+        }
       }
     };
 
     fetchProducts();
-  }, [slug]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, dispatch]);
   return { state, dispatch };
 };
