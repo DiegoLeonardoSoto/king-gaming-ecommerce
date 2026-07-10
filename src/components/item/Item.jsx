@@ -18,7 +18,7 @@ export default function Item({
   return (
     <Link
       to={`/products/${slug}`}
-      className="flex flex-col gap-1 bg-surface p-2.5 rounded-md flex-1 group relative"
+      className="flex flex-col justify-between gap-1 bg-surface p-2.5 rounded-md flex-1 group relative"
     >
       <div className="absolute top-4 right-4 flex flex-col gap-2 z-30">
         {freeShipping && (

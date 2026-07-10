@@ -29,11 +29,11 @@ export default function NavLinksDesktop() {
           />
         </Link>
 
-        <ul className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-text-secondary/20 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2">
+        <ul className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-text-secondary/20 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
           <li>
             <Link
               to="/products"
-              className="block px-4 py-2 text-sm text-text-secondary hover:bg-brand hover:text-white rounded-md mx-1 transition-colors font-body"
+              className="block uppercase px-4 py-2 text-sm text-text-secondary hover:bg-background hover:text-white rounded-sm transition-colors font-body"
             >
               Ver todos
             </Link>
@@ -42,7 +42,7 @@ export default function NavLinksDesktop() {
             <li key={cat.id}>
               <Link
                 to={`/products?category=${cat.id}`}
-                className="block px-4 py-2 text-sm text-text-secondary hover:bg-brand hover:text-white rounded-md mx-1 transition-colors font-body"
+                className="block uppercase px-4 py-2 text-sm text-text-secondary hover:bg-background hover:text-white rounded-sm transition-colors font-body"
               >
                 {cat.label}
               </Link>

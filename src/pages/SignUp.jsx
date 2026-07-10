@@ -66,8 +66,7 @@ export default function SignUp() {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
       await createUserProfile(result.user.uid, {
-        firstName: result._tokenResponse?.firstName || "",
-        lastName: result._tokenResponse?.lastName || "",
+        firstName: result.user.displayName || "",
         email: result.user.email,
       });
 

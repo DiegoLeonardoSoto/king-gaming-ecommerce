@@ -24,7 +24,7 @@ export default function Checkout() {
     } catch (e) {
       sileo.error({
         title: "Error",
-        message: e.message,
+        description: e.message,
       });
     }
   };

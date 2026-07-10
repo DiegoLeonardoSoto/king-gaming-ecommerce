@@ -5,7 +5,7 @@ export function useColorsFacet(products) {
   const colors = useMemo(() => {
     const map = new Map();
     products.forEach((product) => {
-      product.colors.forEach((color) => {
+      product.colors?.forEach((color) => {
         const group = colorGroups[color.hex] ?? "Otro";
         if (map.has(group)) {
           map.get(group).count++;

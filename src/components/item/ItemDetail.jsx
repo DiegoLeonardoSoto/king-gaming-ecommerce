@@ -50,6 +50,7 @@ export default function ItemDetail({ product, isOutOfStock, addToCart }) {
     cartKey && cart.some((item) => item.cartKey === cartKey);
 
   const handleAddToCart = () => {
+    if(!activeColor) return;
     addToCart(product, quantity, activeColor);
     sileo.success({
       title: "Agregado al carrito",
