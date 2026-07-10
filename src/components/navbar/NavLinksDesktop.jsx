@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { IconChevronRight } from "@tabler/icons-react";
 import categories from "@/data/categories";
 
-export default function NavLinks() {
+export default function NavLinksDesktop() {
   return (
-    <ul className="flex flex-col p-4 mt-4 font-medium border border-default rounded-base bg-neutral-secondary-soft md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-neutral-primary md:p-0">
-      <li className="hidden md:flex md:items-center md:justify-center">
+    <ul className="flex items-center space-x-8 font-medium">
+      <li>
         <Link to="/">
           <img
             src="/assets/logo-color.svg"
@@ -16,20 +16,20 @@ export default function NavLinks() {
       </li>
 
       {/* Dropdown Productos */}
-      <li className="flex items-center justify-center relative group">
+      <li className="relative group">
         <Link
           to="/products"
-          className="flex items-center gap-1 py-2 px-3 rounded-sm md:bg-transparent md:text-text-secondary md:group-hover:text-background md:p-0 transition-colors"
+          className="flex items-center gap-1 text-text-secondary group-hover:text-background transition-colors"
         >
           PRODUCTOS
           <IconChevronRight
             size={16}
             stroke={2}
-            className="hidden md:inline transition-transform duration-200 group-hover:rotate-90"
+            className="transition-transform duration-200 group-hover:rotate-90"
           />
         </Link>
 
-        <ul className="md:absolute md:top-full md:left-0 md:mt-2 md:w-48 md:bg-white md:rounded-lg md:shadow-lg md:border md:border-text-secondary/20 md:z-50 md:opacity-0 md:invisible md:group-hover:opacity-100 md:group-hover:visible md:transition-all md:duration-200 md:py-2 pl-4 md:pl-0 space-y-0.5 md:space-y-0">
+        <ul className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-text-secondary/20 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2">
           <li>
             <Link
               to="/products"
@@ -51,10 +51,10 @@ export default function NavLinks() {
         </ul>
       </li>
 
-      <li className="flex items-center justify-center">
+      <li>
         <Link
           to="/about"
-          className="block py-2 px-3 rounded text-text-secondary hover:text-background md:hover:bg-transparent md:border-0 md:p-0 transition-colors"
+          className="text-text-secondary hover:text-background transition-colors"
         >
           SOBRE NOSOTROS
         </Link>

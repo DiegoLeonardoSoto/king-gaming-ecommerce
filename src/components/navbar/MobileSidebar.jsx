@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { IconX } from "@tabler/icons-react";
-import NavLinks from "./NavLinks";
+import NavLinksMobile from "./NavLinksMobile";
+import UserMenuMobile from "./UserMenuMobile";
 
 export default function MobileSidebar({ isOpen, onClose }) {
   return (
@@ -20,7 +21,7 @@ export default function MobileSidebar({ isOpen, onClose }) {
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex justify-between items-center p-4 border-b border-default">
+        <div className="flex justify-between items-center p-4 border-b border-text-secondary/20">
           <Link to="/" onClick={onClose}>
             <img
               src="/assets/logo-color.svg"
@@ -31,7 +32,7 @@ export default function MobileSidebar({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-base hover:bg-neutral-secondary-soft transition-colors cursor-pointer"
+            className="p-2 rounded-md hover:bg-surface transition-colors cursor-pointer"
             aria-label="Cerrar menú"
           >
             <IconX stroke={2} />
@@ -39,7 +40,8 @@ export default function MobileSidebar({ isOpen, onClose }) {
         </div>
 
         <nav>
-          <NavLinks />
+          <NavLinksMobile onClose={onClose} />
+          <UserMenuMobile onClose={onClose} />
         </nav>
       </div>
     </>

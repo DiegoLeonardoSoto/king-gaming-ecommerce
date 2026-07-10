@@ -11,7 +11,7 @@ export default function NavBarMobile() {
     <div className="flex md:hidden justify-between items-center w-full">
       <button
         type="button"
-        className="inline-flex hover:bg-surface transition-all duration-200 hover:cursor-pointer items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+        className="inline-flex items-center justify-center p-2 w-10 h-10 rounded-md text-sm hover:bg-surface hover:cursor-pointer transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand"
         onClick={() => setSidebarOpen(true)}
         aria-label="Abrir menú"
       >
@@ -21,7 +21,7 @@ export default function NavBarMobile() {
       <Link to="/">
         <img
           src="/assets/logo-color.svg"
-          className="w-39.5"
+          className="w-32"
           alt="King Gaming"
         />
       </Link>
