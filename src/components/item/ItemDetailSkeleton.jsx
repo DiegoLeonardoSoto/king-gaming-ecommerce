@@ -7,7 +7,7 @@ export default function ItemDetailSkeleton() {
       {/* ── Hero section: carrusel + info ── */}
       <section>
         <ContentContainer>
-          <div className="flex w-full gap-4">
+          <div className="flex w-full flex-col md:flex-row gap-4">
             {/* Carrusel */}
             <div className="flex-[1.5]">
               <ItemCarouselSkeleton />
@@ -16,18 +16,18 @@ export default function ItemDetailSkeleton() {
             {/* Info del producto */}
             <div className="flex-1">
               {/* Brand */}
-              <div className="shimmer h-4 w-24 rounded" />
+              <div className="shimmer h-3 md:h-4 w-20 md:w-24 rounded" />
 
               {/* Name */}
-              <div className="shimmer h-8 w-56 rounded mt-3.5" />
+              <div className="shimmer h-6 md:h-8 w-44 md:w-56 rounded mt-3.5" />
 
               {/* Price */}
-              <div className="shimmer h-12 w-80 rounded mt-3.5" />
+              <div className="shimmer h-10 md:h-12 w-48 md:w-80 rounded mt-3.5" />
 
               {/* Badges */}
               <div className="flex gap-4 mt-4">
-                <div className="shimmer h-10 w-36 rounded-sm" />
-                <div className="shimmer h-10 w-40 rounded-sm" />
+                <div className="shimmer h-8 md:h-10 w-28 md:w-36 rounded-sm" />
+                <div className="shimmer h-8 md:h-10 w-32 md:w-40 rounded-sm" />
               </div>
 
               {/* Color swatches */}
@@ -43,9 +43,9 @@ export default function ItemDetailSkeleton() {
               {/* Quantity + CTA */}
               <div className="flex flex-col mt-6">
                 <div className="shimmer h-4 w-20 rounded mb-2" />
-                <div className="flex gap-5">
-                  <div className="shimmer h-12 w-36 rounded-sm flex-1" />
-                  <div className="shimmer h-12 w-86.5 rounded-md" />
+                <div className="flex flex-col md:flex-row gap-5">
+                  <div className="shimmer h-10 md:h-12 w-36 rounded-sm" />
+                  <div className="shimmer h-10 md:h-12 w-full md:w-80 md:flex-1 rounded-md" />
                 </div>
               </div>
 
@@ -75,7 +75,7 @@ export default function ItemDetailSkeleton() {
       {/* ── Description section ── */}
       <section>
         <ContentContainer>
-          <div className="w-7xl">
+          <div className="w-full md:w-7xl">
             {Array.from({ length: 2 }).map((_, i) => (
               <div className="pb-4" key={i}>
                 <div className="shimmer h-6 w-48 rounded mb-2" />
