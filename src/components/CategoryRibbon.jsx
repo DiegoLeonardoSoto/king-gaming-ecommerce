@@ -1,41 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import sharedCategories from "@/data/categories";
 
-const categoryExtras = {
-  keyboard: {
-    subtitle: "Mecánicos, ópticos y más",
-    image: "/assets/keyboard.svg",
-  },
-  mouse: {
-    subtitle: "Precisión y velocidad",
-    image: "/assets/mouse.svg",
-  },
-  headphones: {
-    subtitle: "Sonido envolvente",
-    image: "/assets/headphones.svg",
-  },
-  pad: {
-    subtitle: "Deslizá sin límites",
-    image: "/assets/pads.svg",
-  },
-  switch: {
-    subtitle: "Personalizá tu experiencia",
-    image: "/assets/switches.svg",
-  },
-  joystick: {
-    subtitle: "Control total",
-    image: "/assets/joystick.svg",
-  },
-};
-
-const categories = sharedCategories.map(({ id, label }) => ({
-  title: label,
-  to: `/products?category=${id}`,
-  ...categoryExtras[id],
-}));
-
-export default function CategoryRibbon() {
+export default function CategoryRibbon({categories}) {
   const [hovered, setHovered] = useState(0);
 
   return (

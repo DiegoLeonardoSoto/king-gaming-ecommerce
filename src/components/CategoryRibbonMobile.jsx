@@ -1,41 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import sharedCategories from "@/data/categories";
 
-const categoryExtras = {
-  keyboard: {
-    subtitle: "Mecánicos, ópticos y más",
-    image: "/assets/keyboard.svg",
-  },
-  mouse: {
-    subtitle: "Precisión y velocidad",
-    image: "/assets/mouse.svg",
-  },
-  headphones: {
-    subtitle: "Sonido envolvente",
-    image: "/assets/headphones.svg",
-  },
-  pad: {
-    subtitle: "Deslizá sin límites",
-    image: "/assets/pads.svg",
-  },
-  switch: {
-    subtitle: "Personalizá tu experiencia",
-    image: "/assets/switches.svg",
-  },
-  joystick: {
-    subtitle: "Control total",
-    image: "/assets/joystick.svg",
-  },
-};
 
-const categories = sharedCategories.map(({ id, label }) => ({
-  title: label,
-  to: `/products?category=${id}`,
-  ...categoryExtras[id],
-}));
 
-export default function CategoryRibbonMobile() {
+export default function CategoryRibbonMobile({categories}) {
   return (
     <div className="flex flex-col md:hidden w-full gap-6">
       {categories.map((cat, i) => {
