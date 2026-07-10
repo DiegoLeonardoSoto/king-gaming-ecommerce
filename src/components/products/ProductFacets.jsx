@@ -1,3 +1,5 @@
+import Checkbox from "@/components/ui/Checkbox";
+
 export default function ProductFacets({
   isBrandChecked,
   onBrandsSelect,
@@ -13,17 +15,13 @@ export default function ProductFacets({
         <ul className="flex flex-col gap-2">
           {brands.map((brand) => (
             <li key={brand}>
-              <label className="flex items-center gap-2 cursor-pointer group">
-                <input
-                  type="checkbox"
-                  checked={isBrandChecked(brand)}
-                  onChange={(e) => onBrandsSelect(brand, e.target.checked)}
-                  className="appearance-none w-4 h-4 rounded border border-text-secondary bg-surface checked:bg-brand checked:border-brand cursor-pointer transition-colors duration-150 relative after:absolute after:inset-0 after:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22><polyline points=%2220 6 9 17 4 12%22/></svg>')] after:bg-size-[12px] after:bg-center after:bg-no-repeat after:opacity-0 checked:after:opacity-100"
-                />
-                <span className="text-sm text-background group-hover:text-brand transition-colors duration-150">
-                  {brand}
-                </span>
-              </label>
+              <Checkbox
+                checked={isBrandChecked(brand)}
+                onChange={(e) => onBrandsSelect(brand, e.target.checked)}
+                label={brand}
+                className="group"
+                labelClassName="group-hover:text-brand transition-colors duration-150"
+              />
             </li>
           ))}
         </ul>

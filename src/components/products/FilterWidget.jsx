@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { IconFilter, IconX } from "@tabler/icons-react";
 import Dropdown from "@/components/ui/Dropdown";
+import Checkbox from "@/components/ui/Checkbox";
 import { categoryFilter, priceFilter, orderByFilter } from "@/data/filters";
 import { getLabelFromFilter } from "@/utilities/getLabelFromFilter";
 
@@ -96,38 +97,30 @@ export default function FilterWidget({
               />
 
               {/* ── Envío gratis ── */}
-              <label className="flex items-center gap-2 cursor-pointer py-2">
-                <input
-                  type="checkbox"
-                  checked={activeFilters.freeShipping === "true"}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      setFilter("freeShipping", null, true);
-                    } else {
-                      clearFilter("freeShipping", null);
-                    }
-                  }}
-                  className="appearance-none w-4 h-4 rounded border border-text-secondary bg-white checked:bg-brand checked:border-brand cursor-pointer transition-colors duration-150 relative after:absolute after:inset-0 after:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22><polyline points=%2220 6 9 17 4 12%22/></svg>')] after:bg-size-[12px] after:bg-center after:bg-no-repeat after:opacity-0 checked:after:opacity-100"
-                />
-                <span className="text-sm text-background">Envíos gratis</span>
-              </label>
+              <Checkbox
+                checked={activeFilters.freeShipping === "true"}
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    setFilter("freeShipping", null, true);
+                  } else {
+                    clearFilter("freeShipping", null);
+                  }
+                }}
+                label="Envíos gratis"
+              />
 
               {/* ── Compra protegida ── */}
-              <label className="flex items-center gap-2 cursor-pointer py-2">
-                <input
-                  type="checkbox"
-                  checked={activeFilters.buyerProtection === "true"}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      setFilter("buyerProtection", null, true);
-                    } else {
-                      clearFilter("buyerProtection", null);
-                    }
-                  }}
-                  className="appearance-none w-4 h-4 rounded border border-text-secondary bg-white checked:bg-brand checked:border-brand cursor-pointer transition-colors duration-150 relative after:absolute after:inset-0 after:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22><polyline points=%2220 6 9 17 4 12%22/></svg>')] after:bg-size-[12px] after:bg-center after:bg-no-repeat after:opacity-0 checked:after:opacity-100"
-                />
-                <span className="text-sm text-background">Compra protegida</span>
-              </label>
+              <Checkbox
+                checked={activeFilters.protectedPurchase === "true"}
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    setFilter("protectedPurchase", null, true);
+                  } else {
+                    clearFilter("protectedPurchase", null);
+                  }
+                }}
+                label="Compra protegida"
+              />
 
               <hr className="border-text-secondary/20" />
 
@@ -138,15 +131,11 @@ export default function FilterWidget({
               <ul className="flex flex-col gap-2">
                 {brands.map((brand) => (
                   <li key={brand}>
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={isBrandChecked(brand)}
-                        onChange={(e) => toggleBrand(brand, e.target.checked)}
-                        className="appearance-none w-4 h-4 rounded border border-text-secondary bg-white checked:bg-brand checked:border-brand cursor-pointer transition-colors duration-150 relative after:absolute after:inset-0 after:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22><polyline points=%2220 6 9 17 4 12%22/></svg>')] after:bg-size-[12px] after:bg-center after:bg-no-repeat after:opacity-0 checked:after:opacity-100"
-                      />
-                      <span className="text-sm text-background">{brand}</span>
-                    </label>
+                    <Checkbox
+                      checked={isBrandChecked(brand)}
+                      onChange={(e) => toggleBrand(brand, e.target.checked)}
+                      label={brand}
+                    />
                   </li>
                 ))}
               </ul>
