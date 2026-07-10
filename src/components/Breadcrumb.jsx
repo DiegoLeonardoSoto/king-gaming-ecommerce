@@ -1,9 +1,9 @@
-import { useBreadcrum } from "@/hooks/useBreadcrum";
+import { useBreadcrumb } from "@/hooks/useBreadcrumb";
 import ContentContainer from "@/layout/ContentContainer";
 import { Link } from "react-router-dom";
 
-export default function Breadcrum() {
-  const { links } = useBreadcrum();
+export default function Breadcrumb() {
+  const { links } = useBreadcrumb();
 
   if (!links) return null;
 
